@@ -1,0 +1,147 @@
+<resources>
+    <string name="app_name">Driving Seva</string>
+
+    <string name="message_loading">Loading Please wait...</string>
+    <string name="error_authentication">Login failed</string>
+    <string name="error_server_error">Server error.</string>
+    <string name="error_no_network">Please check your connection or try again in a few minutes.</string>
+    <string name="something_went_">Something went Wrong</string>
+    <string name="timeout_error">TimeOut error.</string>
+    <string name="generic_error">Generic error.</string>
+    <string name="error_sign_in_username">Please  Enter  Mobile  Number</string>
+    <string name="error_sign_in_pass">Please enter your password.</string>
+    <string name="something_went">something went wrong</string>
+    <string name="save">Save </string>
+    <string name="cancel">Cancel </string>
+    <string name="back">Back</string>
+    <string name="_title">Attention</string>
+    <string name="limit_exceed_message_image">You can upload images up to 5 MB.</string>
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_activity_cab_traking">Map</string>
+    <string name="title_inquiry_list">Driving Seva</string>
+    <string name="title_inquiry_detail">Inquiry Detail</string>
+    <string name="full_name">Full Name</string>
+    <string name="_2_wheeler">2 Wheeler</string>
+    <string name="adrress">Adrress</string>
+    <string name="pin_code">Pin Code</string>
+    <string name="when_you_are_planning_to_join_the_classes_or_work">WHEN YOU ARE PLANNING TO JOIN THE CLASSES OR WORK</string>
+    <string name="_4_wheeler">4 Wheeler</string>
+    <string name="_3_wheeler">3 Wheeler</string>
+    <string name="date_of_birth">Date Of Birth</string>
+    <string name="whatsapp_no">Mobile Number</string>
+    <string name="email_id">Email Id</string>
+    <string name="user_id">User Id</string>
+    <string name="proffession">Proffession</string>
+    <string name="how_you_hav_any_vehicle">HOW YOU HAVE ANY VEHICLE</string>
+    <string name="terms_conditions"><u><b><i></i></b></u></string>
+    <string name="father_full_name">Father Full Name</string>
+    <string name="parmanent_address">Permanent Address</string>
+    <string name="temporart_address">Temporary Address</string>
+    <string name="qualification">Qualification</string>
+    <string name="age">Age</string>
+    <string name="course">Course</string>
+    <string name="which_vehicle_want_to_learn">Which Vehicle Want To Learn</string>
+    <string name="_2_wheeler_with_gear">2 Wheeler With Gear</string>
+    <string name="_2_wheeler_without_gear">2 Wheeler Without Gear</string>
+    <string name="light_vehicle_private_non_transport">Light Vehicle Private / Non Transport</string>
+    <string name="light_vehicle_commercial_transport">Light Vehicle Commercial / Transport</string>
+    <string name="heavy_motor_vehicle_transport_vehicle">Heavy Motor Vehicle / Transport Vehicle</string>
+    <string name="register">Register</string>
+
+    <string name="permission_denied">Permission denied</string>
+    <string name="permission_denied_location">Permission is required to obtain location</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="could_not_login">Could not login</string>
+    <string name="device_not_supported">This device is not supported</string>c
+    <string name="cannot_get_location">Cannot get your location</string>
+
+
+    <string name="next">NEXT</string>
+    <string name="skip">SKIP</string>
+    <string name="start">GOT IT</string>
+
+    <string name="slide_1_title">Driving Seva</string>
+    <string name="slide_1_desc">A latest initiative which delivers improved service access</string>
+
+    <string name="slide_2_title">Search public RC / DL details</string>
+    <string name="slide_2_desc">Enter Any RC number and get basic information</string>
+
+    <string name="slide_3_title">Virtual RC / D</string>
+    <string name="slide_3_desc">Generate your virtual RC / DL using E-KYC verification</string>
+
+    <string name="slide_4_title">Share RC</string>
+    <string name="slide_4_desc">Sticker for the vehicle which could be shared with other mParivahan users</string>
+
+
+    <string name="slide_5_title">Notifications</string>
+    <string name="slide_5_desc">Get notifications for all the challans and your car is towed</string>
+
+    <string name="open">open</string>
+    <string name="close">close</string>
+
+    //
+
+    <string name="sign_up"> Sign Up</string>
+    <string name="dont_have_account">"Don't have an account ? <b>SignUp</b>"</string>
+    <string name="about">About</string>
+    <string name="about_content">Our business has grown since then and  Now we have many experienced driving instructors. We provide very comfortable and quality driving tuition for our customers not just to get their driving license but safe driving too for life.  We have facility of online driving Test for taking the appointment for driving Test.
+    </string>
+    <string name="terms_Activity">Terms Of Use</string>
+    <string name="terms1">Our business has grown since then and  Now we have many experienced driving instructors. We provide very comfortable and quality driving tuition for our customers not just to get their driving license but safe driving too for life.  We have facility of online driving Test for taking the appointment for driving Test.</string>
+    <string name="terms2">Our business has grown since then and  Now we have many experienced driving instructors. We provide very comfortable and quality driving tuition for our customers not just to get their driving license but safe driving too for life.  We have facility of online driving Test for taking the appointment for driving Test.</string>
+    <string name="terms3">Our business has grown since then and  Now we have many experienced driving instructors. We provide very comfortable and quality driving tuition for our customers not just to get their driving license but safe driving too for life.  We have facility of online driving Test for taking the appointment for driving Test.</string>
+
+    <string name="txt_failed">Sorry,you have failed in driving licence test.We would suggest you to refer question bank and try again.</string>
+    <string name="txt_success">Congratulations,you have passed in driving licence test.We would suggest you best driving.</string>
+    <string name="date">October 01 2019-Monday</string>
+    <string name="adarsh_driving_services">Driving Seva Services</string>
+    <string name="notification">Notification</string>
+    <string name="share">Share</string>
+    <string name="period">Period</string>
+    <string name="my_document">My Document</string>
+    <string name="batches">Batches</string>
+    <string name="login">Login</string>
+    <string name="location">Location</string>
+    <string name="timing">Timing</string>
+    <string name="pick">Pick</string>
+    <string name="question">Question</string>
+    <string name="answer">Answer</string>
+
+
+    <string name="sending_sms">We\'re sending an sms to</string>
+    <string name="entercode">Please enter the code you received</string>
+    <string name="btn_reset_password">Reset Password</string>
+    <string name="hint_email">Mobile No.</string>
+    <string name="btn_back">Log-in</string>
+    <string name="lbl_forgot_password">Forgot password?</string>
+    <string name="forgot_password_msg">We just need your registered Mobile Number to sent you password reset instructions.</string>
+
+    <string name="title_home">HOME</string>
+    <string name="title_call">CALL</string>
+    <string name="title_profile">PROFILE</string>
+    <string name="title_aboutus">ABOUTUS</string>
+    <string name="i_am_here" />
+
+    <string-array name="spinner_options">
+        <item>Round-robin</item>
+        <item>Double round-robin</item>
+        <item>Swiss</item>
+        <item>Knockout</item>
+        <item>Team round-robin</item>
+        <item>Team Swiss</item>
+        <item>Team knockout</item>
+        <item>Match</item>
+    </string-array>
+    <string name="do_you">Do you want to exit app?</string>
+    <string name="limit_exceed_title">Size Exceeds</string>
+    <string name="ok">Ok</string>
+    <string name="error_permisition_not_grant">Permission not granted.</string>
+    <string name="error_title">Error</string>
+    <string name="error_someting_went_wrong">Something went wrong.Please try again later.</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="remember">Keep me Signed in</string>
+
+
+</resources>

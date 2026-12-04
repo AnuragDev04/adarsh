@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginRight="8dp"
+    android:layout_marginBottom="0dp"
+    android:background="@android:color/white"
+    android:elevation="2dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cardgradiant"
+        android:orientation="horizontal"
+        android:padding="5dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="50"
+            android:orientation="vertical">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/imgpic"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="5dp"
+                android:src="@drawable/personimg2" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="5dp"
+            android:layout_weight="20"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="7dp">
+
+            <TextView
+                android:id="@+id/txt_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:hint="Name"
+                android:maxLines="1"
+                android:textColor="@color/primary_text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txt_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:drawableLeft="@drawable/mylocation"
+                android:drawablePadding="8dp"
+                android:ellipsize="end"
+                android:hint="Hingna Rd, Near T Point, Parsodi, Nagpur, Maharashtra 440022"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textColor="@color/secondary_text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txt_"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:drawableLeft="@drawable/mylocation"
+                android:hint="Hingna Rd, Near T Point, Parsodi, Nagpur, Maharashtra 440022"
+                android:singleLine="true"
+                android:textColor="@color/secondary_text"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_location"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:padding="2dp"
+                android:src="@drawable/location"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/iv_call"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_telephone_call"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp">
+
+        <TextView
+            android:id="@+id/txtcourseName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Course Name:"
+            android:textColor="#000"
+            android:textSize="16dp"></TextView>
+
+        <TextView
+            android:id="@+id/viewcourseName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_toRightOf="@+id/txtcourseName"
+            android:text="Course Name"
+            android:textColor="#000"></TextView>
+
+        <TextView
+            android:id="@+id/txtcourseDay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtcourseName"
+            android:text="Course Day:"
+            android:textColor="#000"
+            android:textSize="16dp"></TextView>
+
+        <TextView
+            android:id="@+id/viewcourseDay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtcourseName"
+            android:layout_marginLeft="10dp"
+            android:layout_toRightOf="@+id/txtcourseDay"
+            android:text=""
+            android:textColor="#000"></TextView>
+
+
+        <TextView
+            android:id="@+id/txtattendedClass"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtcourseDay"
+            android:text="Attended Class:"
+            android:textColor="#000"
+            android:textSize="16dp"></TextView>
+
+        <TextView
+            android:id="@+id/viewattendedClass"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/viewcourseDay"
+            android:layout_marginLeft="10dp"
+            android:layout_toRightOf="@+id/txtattendedClass"
+            android:text=""
+            android:textColor="#000"
+            android:layout_marginTop="5dp"></TextView>
+
+        <TextView
+            android:id="@+id/txtbal_amt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtattendedClass"
+            android:text="Balance Amount"
+            android:textColor="#000"
+            android:textSize="16dp"></TextView>
+
+        <TextView
+            android:id="@+id/viewbal_amt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/viewattendedClass"
+            android:layout_marginLeft="10dp"
+            android:layout_toRightOf="@+id/txtattendedClass"
+            android:text=""
+            android:textColor="#000"
+            android:layout_marginTop="5dp"></TextView>
+
+        <TextView
+            android:id="@+id/txtbranch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtbal_amt"
+            android:text="Branch"
+            android:textColor="#000"
+            android:textSize="16dp" />
+
+        <TextView
+            android:id="@+id/viewbranch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/viewbal_amt"
+            android:layout_marginLeft="10dp"
+            android:layout_toRightOf="@+id/txtattendedClass"
+            android:text=""
+            android:textColor="#000"
+            android:layout_marginTop="5dp"/>
+
+        <TextView
+            android:id="@+id/txttime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtbranch"
+            android:text="Batch Timing"
+            android:textColor="#000"
+            android:textSize="16dp" />
+
+        <TextView
+            android:id="@+id/viewtime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/viewbranch"
+            android:layout_marginLeft="10dp"
+            android:layout_toRightOf="@+id/txtattendedClass"
+            android:text=""
+            android:textColor="#000"
+            android:layout_marginTop="5dp"/>
+
+
+        <Button
+            android:id="@+id/btnstart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtbal_amt"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="20dp"
+            android:layout_marginRight="10dp"
+            android:background="@color/green500"
+            android:text="START"
+            android:visibility="gone"></Button>
+
+
+    </RelativeLayout>
+
+
+</LinearLayout>

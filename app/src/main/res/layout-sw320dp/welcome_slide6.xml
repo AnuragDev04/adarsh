@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/divider">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:layout_weight="1"
+            android:fontFamily="serif"
+            android:text="Disclaimer"
+            android:textAllCaps="false"
+            android:textColor="#000"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:fontFamily="serif"
+            android:text="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like)."
+            android:textAllCaps="false"
+            android:textColor="@color/secondary_text"
+            android:textSize="14sp" />
+
+
+        <!-- <LinearLayout
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:layout_gravity="center"
+             android:layout_marginLeft="10dp"
+             android:layout_marginTop="5dp"
+             android:orientation="horizontal">
+
+             <CheckBox
+                 android:id="@+id/check"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:buttonTint="@color/colorPrimary"
+                 android:checked="false"
+                 android:fontFamily="serif"
+                 android:text="* I accept the terms and condition"
+                 android:textColor="@color/primary_text" />
+         </LinearLayout>-->
+
+        <!-- <Button
+             android:id="@+id/continue1"
+             android:layout_width="match_parent"
+             android:layout_height="50dp"
+             android:layout_gravity="center"
+             android:layout_marginLeft="16dp"
+             android:layout_marginTop="25dp"
+             android:layout_marginRight="16dp"
+             android:background="@drawable/sign_up_back"
+             android:text="Continue"
+             android:textColor="@android:color/white"
+             android:textSize="16dp" />-->
+    </LinearLayout>
+</RelativeLayout>

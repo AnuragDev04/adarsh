@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".activity.student.ChangeBatchActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimary">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/white"
+            android:src="@drawable/ic_arrow_back_black_24dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="24dp"
+            android:text="Change Batch/Vehicle"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+
+            />
+    </androidx.appcompat.widget.Toolbar>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/instructorcardgradient"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:fontFamily="@font/rubik_medium"
+            android:text="Students  Details:"
+            android:textAllCaps="true"
+            android:textColor="@android:color/black"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:fontFamily="@font/rubik_medium"
+            android:text="Name"
+            android:textAllCaps="true"
+            android:textColor="@color/secondary_text"
+            android:textSize="11sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+
+            <TextView
+                android:id="@+id/txtvehiicle"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_alignBaseline="@+id/spinvehicle"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="0dp"
+                android:text="Vehicle:"
+                android:textColor="#000"
+                android:textStyle="bold"
+                android:visibility="visible" />
+
+            <Spinner
+                android:id="@+id/spinvehicle"
+                android:layout_width="250dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="22dp"
+                android:layout_marginTop="0dp"
+                android:layout_toRightOf="@+id/txtvehiicle"
+                android:background="@drawable/backgound_editte"
+                android:visibility="visible" />
+
+            <TextView
+                android:id="@+id/txtbatch"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_below="@+id/txtvehiicle"
+                android:layout_alignBaseline="@+id/spinBatch"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="20dp"
+                android:text="Batch   :"
+                android:textColor="#000"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinBatch"
+                android:layout_width="250dp"
+                android:layout_height="40dp"
+                android:layout_below="@+id/spinvehicle"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="20dp"
+                android:layout_toRightOf="@+id/txtbatch"
+                android:background="@drawable/backgound_editte" />
+
+        </RelativeLayout>
+
+        <EditText
+            android:id="@+id/from"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:background="@drawable/backgound_editte"
+            android:editable="false"
+            android:hint="Batch Timing From"
+            android:padding="8dp"
+            android:singleLine="true" />
+
+        <EditText
+            android:id="@+id/to"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:background="@drawable/backgound_editte"
+            android:editable="false"
+            android:hint="Batch Timing To"
+            android:padding="8dp"
+            android:singleLine="true" />
+        <EditText
+            android:id="@+id/pickup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:background="@drawable/backgound_editte"
+            android:hint="Pick Up Point "
+            android:inputType="textVisiblePassword|textMultiLine"
+            android:padding="8dp"
+            android:singleLine="false" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:elevation="2dp"
+            android:paddingBottom="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/txt_isInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:fontFamily="@font/rubik_medium"
+                android:text="Driver's  Details"
+                android:textAllCaps="true"
+                android:textColor="@android:color/black"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/instImage"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_margin="8dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginTop="8dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txt_isInfo" />
+
+            <TextView
+                android:id="@+id/iName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:text="Name"
+                android:textColor="@android:color/black"
+                app:layout_constraintStart_toEndOf="@+id/instImage"
+                app:layout_constraintTop_toTopOf="@+id/instImage" />
+
+            <TextView
+                android:id="@+id/iAddress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginRight="5dp"
+                android:text="Address"
+                android:textColor="@android:color/black"
+                app:layout_constraintStart_toStartOf="@+id/iName"
+                app:layout_constraintTop_toBottomOf="@+id/iName" />
+
+            <TextView
+                android:id="@+id/iCar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Car Number"
+                android:textColor="@android:color/black"
+                app:layout_constraintStart_toStartOf="@+id/iAddress"
+                app:layout_constraintTop_toBottomOf="@+id/iAddress" />
+
+            <TextView
+                android:id="@+id/iNum"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Mobile"
+                android:textColor="@android:color/black"
+                app:layout_constraintStart_toStartOf="@+id/iCar"
+                app:layout_constraintTop_toBottomOf="@+id/iCar" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <Button
+            android:id="@+id/btn_save"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:text="Update"
+            android:textColor="@android:color/white"
+            android:textSize="16sp" />
+    </LinearLayout>
+</LinearLayout>

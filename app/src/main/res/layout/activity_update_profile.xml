@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".activity.UpdateProfile">
+
+  <com.google.android.material.appbar.AppBarLayout
+      android:layout_width="match_parent"
+      android:layout_height="?attr/actionBarSize"
+      android:theme="@style/ThemeOverlay.AppCompat.Dark">
+
+      <androidx.appcompat.widget.Toolbar
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:id="@+id/toolbar"
+          app:popupTheme="@style/ThemeOverlay.AppCompat.Light"></androidx.appcompat.widget.Toolbar>
+  </com.google.android.material.appbar.AppBarLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_margin="16dp">
+
+        <EditText
+            android:id="@+id/Firstname1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/backgound_editte"
+            android:drawablePadding="15dp"
+            android:hint="Firstname"
+            android:inputType="text"
+            android:padding="8dp"
+            android:layout_margin="5dp"
+            android:singleLine="true"
+            android:textColor="@android:color/black"/>
+
+        <EditText
+            android:id="@+id/middlename1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/backgound_editte"
+            android:drawablePadding="15dp"
+            android:hint="Middlename"
+            android:inputType="text"
+            android:padding="8dp"
+            android:layout_margin="5dp"
+            android:singleLine="true"
+            android:textColor="@android:color/black"/>
+
+
+
+        <EditText
+            android:id="@+id/lastname1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/backgound_editte"
+            android:drawablePadding="15dp"
+            android:hint="Lastname"
+            android:inputType="text"
+            android:padding="8dp"
+            android:layout_margin="5dp"
+            android:singleLine="true"
+            android:textColor="@android:color/black"/>
+
+        <EditText
+            android:id="@+id/email1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:drawablePadding="15dp"
+            android:background="@drawable/backgound_editte"
+            android:hint="Email"
+            android:inputType="textEmailAddress"
+            android:padding="8dp"
+            android:layout_margin="5dp"
+            android:singleLine="true"
+            android:textColor="@android:color/black"/>
+
+        <EditText
+            android:id="@+id/mobile1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="5dp"
+            android:background="@drawable/backgound_editte"
+            android:drawablePadding="15dp"
+            android:hint="Mobile"
+            android:enabled="false"
+            android:inputType="number"
+            android:padding="8dp"
+            android:singleLine="true"
+            android:textColor="@android:color/black" />
+
+
+
+        <EditText
+            android:id="@+id/address1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="15dp"
+            android:padding="8dp"
+            android:layout_margin="5dp"
+            android:background="@drawable/backgound_editte"
+            android:hint="Address"
+            android:inputType="text"
+            android:textColor="@android:color/black" />
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="update profile"
+        android:textSize="16dp"
+        android:id="@+id/btn_updateprofile"
+        android:layout_marginTop="24dp"
+        android:textColor="@android:color/white"
+        android:background="@color/colorPrimary"/>
+    </LinearLayout>
+</LinearLayout>

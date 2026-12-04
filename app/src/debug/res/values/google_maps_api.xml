@@ -1,0 +1,29 @@
+<resources>
+    <!--
+
+    To get one, follow this link, follow the directions and press "Create" at the end:
+
+    https://console.developers.google.com/flows/enableapi?apiid=maps_android_backend&keyType=CLIENT_SIDE_ANDROID&r=EF:B4:02:22:D6:BA:F6:62:2D:D8:74:71:48:7E:D3:D6:D6:6F:3F:B9%3Bcom.worldplanetesolution.aadarshcabuser
+
+    You can also add your credentials to an existing key, using these values:
+
+    Package name:
+    EF:B4:02:22:D6:BA:F6:62:2D:D8:74:71:48:7E:D3:D6:D6:6F:3F:B9
+
+    SHA-1 certificate fingerprint:
+    EF:B4:02:22:D6:BA:F6:62:2D:D8:74:71:48:7E:D3:D6:D6:6F:3F:B9
+
+    Alternatively, follow the directions here:
+    https://developers.google.com/maps/documentation/android/start#get-key
+
+    Once you have your key (it starts with "AIza"), replace the "google_maps_key"
+    string in this file.
+
+    not working
+    AIzaSyCEeAutYmLhFWVgxgJ1RFo3A5weK3iVSUY
+
+
+
+    -->
+    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">AIzaSyCa_pdM3D1rHhsMtnyhtRA5UCziJ_NFGaU</string>
+</resources>

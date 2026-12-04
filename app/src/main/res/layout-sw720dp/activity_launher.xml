@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".LaunherActivity">
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_marginBottom="40dp">
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="horizontal">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RelativeLayout
+                    android:id="@+id/rel1"
+                    android:layout_width="match_parent"
+                    android:layout_height="600dp"
+                    android:background="@drawable/ban">
+
+                    <TextView
+                        android:id="@+id/txtWelcome"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:ellipsize="marquee"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
+                        android:singleLine="true"
+                        android:text="Welcome To Driving Seva"
+                        android:textColor="@color/white"
+                        android:textSize="30dp" />
+
+                    <!--        <TextView-->
+                    <!--            android:id="@+id/txtWelcome"-->
+                    <!--            android:layout_width="wrap_content"-->
+                    <!--            android:layout_height="wrap_content"-->
+                    <!--            android:layout_centerInParent="true"-->
+                    <!--            android:scrollbars="vertical"-->
+                    <!--            android:text="Welcome To Driving Seva"-->
+                    <!--            android:textColor="@color/white"-->
+                    <!--            android:textSize="30dp">-->
+
+                    <!--        </TextView>-->
+
+                    <RelativeLayout
+                        android:id="@+id/rel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/txtWelcome"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="20dp">
+
+
+                        <Button
+                            android:id="@+id/btnLogin"
+                            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                            android:layout_width="100dp"
+                            android:layout_height="60dp"
+
+                            android:layout_marginRight="10dp"
+                            android:text="Login Here"
+
+                            android:textSize="10dp"/>
+
+                        <Button
+                            android:id="@+id/inqueryButton"
+                            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                            android:layout_width="100dp"
+                            android:layout_height="60dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_toRightOf="@+id/btnLogin"
+                            android:text="Enquiry Here"
+                            android:textSize="10dp" />
+
+                    </RelativeLayout>
+
+
+                </RelativeLayout>
+            <RelativeLayout
+                android:id="@+id/rel2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/rel1"
+                android:background="@drawable/cardgradiant">
+                <TextView
+                    android:id="@+id/txthead"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OUR OFFERS"
+                    android:textSize="21dp"
+                    android:textStyle="italic"
+                    android:textColor="#000"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="10dp"></TextView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card1"
+                    android:layout_width="400dp"
+                    android:layout_height="200dp"
+                    android:background="@color/material_blue_grey_900"
+                    android:layout_below="@+id/txthead"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+
+                    app:cardCornerRadius="40dp"
+                    android:layout_marginBottom="10dp">
+                    <ImageView
+                        android:layout_width="400dp"
+                        android:layout_height="200dp"
+                        android:src="@drawable/offers"></ImageView>
+
+
+                    </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/txtpack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:textStyle="italic"
+                    android:textColor="#000"
+                    android:layout_below="@+id/card1"
+                    android:textSize="20dp"
+                    android:text="Packages"></TextView>
+
+                <HorizontalScrollView
+                    android:layout_below="@+id/card1"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="30dp"
+
+                    android:layout_height="wrap_content"
+                    android:id="@+id/horizontalScrollView">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/card10"
+                            android:layout_width="200dp"
+                            android:layout_height="270dp"
+                            android:background="@color/material_blue_grey_900"
+                            android:layout_below="@+id/card1"
+                            android:layout_marginLeft="20dp"
+                            app:cardCornerRadius="40dp"
+                            android:layout_marginBottom="10dp"
+                            >
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <TextView
+                                    android:id="@+id/txtbasic"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Basic"
+                                    android:textStyle="normal"
+                                    android:textSize="20dp"
+                                    android:layout_marginTop="20dp"
+                                    android:layout_centerHorizontal="true"
+                                    android:textColor="#6CA7F8 ">
+
+                                </TextView>
+                                <TextView
+                                    android:id="@+id/txtbackbasic"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/txtbasic"
+                                    android:layout_centerHorizontal="true"
+                                    android:background="@drawable/roundshape">
+                                </TextView>
+                                <TextView
+                                    android:id="@+id/txtpricebasic"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerHorizontal="true"
+                                    android:textSize="20dp"
+                                    android:textStyle="bold"
+                                    android:textColor="#000"
+                                    android:layout_below="@+id/txtbasic"
+                                    android:layout_marginTop="50dp"
+                                    android:text="4000Rs">
+                                </TextView>
+
+                                <Button
+                                    android:id="@+id/btnpricebasic"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/txtbackbasic"
+                                    android:text="Get Details"
+                                    android:layout_marginTop="30dp"
+                                    android:layout_centerHorizontal="true"
+                                    android:background="@drawable/animatedbutton"></Button>
+
+
+
+                            </RelativeLayout>
+                        </androidx.cardview.widget.CardView>
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/card11"
+                            android:layout_width="200dp"
+                            android:layout_height="270dp"
+                            android:background="@color/material_blue_grey_900"
+                            android:layout_below="@+id/card1"
+                            android:layout_marginLeft="10dp"
+                            app:cardCornerRadius="40dp"
+                            android:layout_marginBottom="10dp"
+                            >
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <TextView
+                                    android:id="@+id/txtsil"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="STANDARD"
+                                    android:textStyle="normal"
+                                    android:textSize="20dp"
+                                    android:layout_marginTop="20dp"
+                                    android:layout_centerHorizontal="true"
+                                    android:textColor="#38AC38">
+
+                                </TextView>
+
+                                <TextView
+                                    android:id="@+id/txtback"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/txtsil"
+                                    android:layout_centerHorizontal="true"
+                                    android:background="@drawable/roundshape">
+                                </TextView>
+                                <TextView
+                                    android:id="@+id/txtpricesil"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerHorizontal="true"
+                                    android:textSize="20dp"
+                                    android:textStyle="bold"
+                                    android:textColor="#000"
+                                    android:layout_below="@+id/txtsil"
+                                    android:layout_marginTop="50dp"
+                                    android:text="5000Rs">
+                                </TextView>
+                                <Button
+                                    android:id="@+id/btnpricesil"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/txtback"
+                                    android:text="Get Details"
+                                    android:layout_marginTop="30dp"
+                                    android:layout_centerHorizontal="true"
+                                    android:background="@drawable/animatedbutton"></Button>
+
+
+                            </RelativeLayout>
+
+
+
+                        </androidx.cardview.widget.CardView>
+
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/card12"
+                            android:layout_width="200dp"
+                            android:layout_height="270dp"
+                            android:background="@color/material_blue_grey_900"
+                            android:layout_below="@+id/card1"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="20dp"
+                            app:cardCornerRadius="40dp"
+                            android:layout_marginBottom="10dp"
+                            >
+
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <TextView
+                                    android:id="@+id/txtgold"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="PREMIUM"
+                                    android:textStyle="normal"
+                                    android:textSize="20dp"
+                                    android:layout_marginTop="20dp"
+                                    android:layout_centerHorizontal="true"
+                                    android:textColor="#F4572D ">
+
+                                </TextView>
+
+                                <TextView
+                                    android:id="@+id/txtbackgold"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/txtgold"
+                                    android:layout_centerHorizontal="true"
+                                    android:background="@drawable/roundshape">
+                                </TextView>
+                                <TextView
+                                    android:id="@+id/txtpricegold"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerHorizontal="true"
+                                    android:textSize="20dp"
+                                    android:textStyle="bold"
+                                    android:textColor="#000"
+                                    android:layout_below="@+id/txtgold"
+                                    android:layout_marginTop="50dp"
+                                    android:text="6000Rs">
+                                </TextView>
+
+                                <Button
+                                    android:id="@+id/btnpricegold"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/txtbackgold"
+                                    android:text="Get Details"
+                                    android:layout_marginTop="30dp"
+                                    android:layout_centerHorizontal="true"
+                                    android:background="@drawable/animatedbutton"></Button>
+
+
+                            </RelativeLayout>
+                        </androidx.cardview.widget.CardView>
+
+
+                    </LinearLayout>
+
+                </HorizontalScrollView>
+            </RelativeLayout>
+
+                <LinearLayout
+                    android:id="@+id/rel3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="100dp"
+                    android:layout_below="@+id/rel2"
+                    >
+                    <androidx.cardview.widget.CardView
+                    android:id="@+id/cardService1"
+                        android:layout_width="200dp"
+                    android:layout_height="120dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                     app:cardCornerRadius="20dp"
+                      android:layout_marginTop="5dp"
+                        android:layout_marginBottom="10dp">
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <pl.droidsonroids.gif.GifImageView
+            android:id="@+id/gifcar"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:src="@drawable/car">
+        </pl.droidsonroids.gif.GifImageView>
+        <TextView
+            android:id="@+id/txtdrivingservice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Four And Two Wheler Driving Training"
+        android:textColor="@color/colorPrimary"
+            android:layout_toRightOf="@+id/gifcar"
+            android:textStyle="bold"
+        android:layout_marginLeft="5dp"
+        android:layout_marginTop="5dp"
+
+        ></TextView>
+
+        <TextView
+            android:id="@+id/txtservice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:text="Read More"
+            android:textColor="#F59706"
+            android:layout_alignParentBottom="true"
+            android:layout_marginRight="10dp"
+            android:layout_marginBottom="5dp"
+           ></TextView>
+
+    </RelativeLayout>
+
+</androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="180dp"
+                        android:id="@+id/cardService2"
+                        android:layout_height="120dp"
+                        android:layout_marginRight="20dp"
+                        app:cardCornerRadius="20dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="10dp">
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+
+                            <pl.droidsonroids.gif.GifImageView
+                                android:id="@+id/giflicenservice"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentLeft="true"
+                                android:src="@drawable/car">
+                            </pl.droidsonroids.gif.GifImageView>
+                            <TextView
+                                android:id="@+id/txtlicenseservice"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Licence Service"
+                                android:textColor="@color/colorPrimary"
+                                android:layout_toRightOf="@+id/giflicenservice"
+
+                                android:textStyle="bold"
+                                android:layout_marginLeft="5dp"
+                                android:layout_marginTop="5dp"
+
+                                ></TextView>
+
+                            <TextView
+                                android:id="@+id/txtservice1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_alignParentBottom="true"
+                                android:text="Read More"
+                                android:textColor="#F59706"
+                                android:layout_marginRight="10dp"
+                                android:layout_marginBottom="5dp"
+                              ></TextView>
+
+<!--                            <TextView-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:visibility="gone"-->
+<!--                                android:layout_toRightOf="@+id/giflicenservice"-->
+<!--                                android:text="Drive Under Competent and Expert Trainers at affordable rates"-->
+<!--                                android:layout_below="@+id/txtlicenseservice"></TextView>-->
+
+                        </RelativeLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+
+
+                    </LinearLayout>
+
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+
+
+    </ScrollView>
+
+
+
+
+    <pl.droidsonroids.gif.GifImageView
+        android:id="@+id/chat"
+        android:layout_width="200dp"
+        android:layout_height="100dp"
+        android:layout_above="@+id/navigation"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_gravity="end"
+        android:layout_marginLeft="50dp"
+        android:layout_marginBottom="50dp"
+        android:src="@drawable/whatsup"
+        android:layout_marginTop="20dp"
+        android:tooltipText="CHAT"
+
+        android:visibility="visible" />
+
+
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:id="@+id/navigation"
+        android:background="@color/colorPrimary"
+        app:menu="@menu/navigation"
+        android:foreground="?attr/selectableItemBackground"
+        app:itemBackground="@color/colorPrimary"
+        app:itemIconTint="@android:color/white"
+        app:itemTextColor="@android:color/white">
+
+    </com.google.android.material.bottomnavigation.BottomNavigationView>
+
+</RelativeLayout>

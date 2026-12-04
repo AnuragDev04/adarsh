@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginTop="5dp"
+    android:orientation="vertical"
+    android:padding="5dp"
+    android:background="@drawable/instructorcardgradient"
+    tools:context=".fragment.instructor.BatchesFragment"
+    android:id="@+id/batches">
+
+    <TextView
+        android:id="@+id/latTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text=""
+        android:textColor="@android:color/black"
+        android:visibility="gone"/>
+
+    <TextView
+        android:id="@+id/lonTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text=""
+        android:textColor="@android:color/black"
+        android:visibility="gone"/>
+
+    <!--<android.support.constraint.ConstraintLayout-->
+    <!--android:layout_width="match_parent"-->
+    <!--android:layout_height="wrap_content"-->
+    <!--android:paddingLeft="10dp">-->
+
+    <!--<TextView-->
+    <!--android:id="@+id/istructorname"-->
+    <!--android:layout_width="0dp"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:text="Instructor Name :"-->
+    <!--android:textColor="@android:color/black"-->
+    <!--app:layout_constraintEnd_toStartOf="@id/guideline"-->
+    <!--app:layout_constraintStart_toStartOf="parent"-->
+    <!--app:layout_constraintTop_toTopOf="parent"/>-->
+
+    <!--<TextView-->
+    <!--android:id="@+id/istructor_name"-->
+    <!--android:layout_width="0dp"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:text="Akash jain"-->
+    <!--android:textColor="@android:color/black"-->
+    <!--app:layout_constraintEnd_toStartOf="@id/guideline2"-->
+    <!--app:layout_constraintStart_toEndOf="@+id/guideline"-->
+    <!--app:layout_constraintTop_toTopOf="parent" />-->
+
+    <!--<TextView-->
+    <!--android:id="@+id/mobileno"-->
+    <!--android:layout_width="0dp"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:text="Mobile No :"-->
+    <!--android:textColor="@android:color/black"-->
+    <!--app:layout_constraintEnd_toStartOf="@+id/guideline"-->
+    <!--app:layout_constraintStart_toStartOf="parent"-->
+    <!--app:layout_constraintTop_toBottomOf="@+id/istructorname" />-->
+
+    <!--<TextView-->
+    <!--android:id="@+id/mobile_no"-->
+    <!--android:layout_width="0dp"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:text="9999999999"-->
+    <!--android:textColor="@android:color/black"-->
+    <!--app:layout_constraintEnd_toStartOf="@id/guideline2"-->
+    <!--app:layout_constraintStart_toEndOf="@+id/guideline"-->
+    <!--app:layout_constraintTop_toBottomOf="@+id/istructor_name" />-->
+
+    <!--<TextView-->
+    <!--android:id="@+id/tv_lice"-->
+    <!--android:layout_width="0dp"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:text="Licence No"-->
+    <!--android:textColor="@android:color/black"-->
+    <!--app:layout_constraintEnd_toStartOf="@+id/guideline"-->
+    <!--app:layout_constraintStart_toStartOf="parent"-->
+    <!--app:layout_constraintTop_toBottomOf="@+id/mobileno" />-->
+
+
+    <!--<TextView-->
+    <!--android:id="@+id/tv_aadhar"-->
+    <!--android:layout_width="0dp"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:text="Aadhar No"-->
+    <!--android:textColor="@android:color/black"-->
+    <!--app:layout_constraintEnd_toStartOf="@id/guideline"-->
+    <!--app:layout_constraintStart_toStartOf="@id/tv_lice"-->
+    <!--app:layout_constraintTop_toBottomOf="@id/tv_lice" />-->
+
+    <!--<TextView-->
+    <!--android:id="@+id/lice"-->
+    <!--android:layout_width="0dp"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:text="Licence No"-->
+    <!--android:textColor="@android:color/black"-->
+    <!--app:layout_constraintEnd_toStartOf="@id/guideline2"-->
+    <!--app:layout_constraintStart_toEndOf="@+id/guideline"-->
+    <!--app:layout_constraintTop_toBottomOf="@+id/mobile_no" />-->
+
+    <!--<TextView-->
+    <!--android:id="@+id/address"-->
+    <!--android:layout_width="0dp"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:text="address"-->
+    <!--android:textColor="@android:color/black"-->
+    <!--app:layout_constraintEnd_toStartOf="@id/guideline2"-->
+    <!--app:layout_constraintStart_toEndOf="@+id/guideline"-->
+    <!--app:layout_constraintTop_toBottomOf="@+id/aadhar" />-->
+
+    <!--<ImageView-->
+    <!--android:layout_width="60dp"-->
+    <!--android:layout_height="60dp"-->
+    <!--android:layout_margin="8dp"-->
+    <!--android:src="@drawable/ic_launcher_background"-->
+    <!--app:layout_constraintBottom_toBottomOf="parent"-->
+    <!--app:layout_constraintEnd_toEndOf="parent"-->
+    <!--app:layout_constraintStart_toStartOf="@id/guideline2"-->
+    <!--app:layout_constraintTop_toTopOf="parent" />-->
+
+    <!--<android.support.constraint.Guideline-->
+    <!--android:id="@+id/guideline"-->
+    <!--android:layout_width="wrap_content"-->
+    <!--android:layout_height="wrap_content"-->
+    <!--android:orientation="vertical"-->
+    <!--app:layout_constraintGuide_percent="0.35" />-->
+
+    <!--<android.support.constraint.Guideline-->
+    <!--android:id="@+id/guideline2"-->
+    <!--android:layout_width="wrap_content"-->
+    <!--android:layout_height="wrap_content"-->
+    <!--android:orientation="vertical"-->
+    <!--app:layout_constraintGuide_percent="0.75" />-->
+
+    <!--<TextView-->
+    <!--android:id="@+id/adress"-->
+    <!--android:layout_width="0dp"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:text="Address :"-->
+    <!--android:textColor="@android:color/black"-->
+    <!--app:layout_constraintEnd_toStartOf="@+id/address"-->
+    <!--app:layout_constraintStart_toStartOf="parent"-->
+    <!--app:layout_constraintTop_toBottomOf="@+id/tv_aadhar" />-->
+
+
+    <!--<TextView-->
+    <!--android:id="@+id/aadhar"-->
+    <!--android:layout_width="0dp"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:text="Aadhar"-->
+    <!--android:textColor="@android:color/black"-->
+    <!--app:layout_constraintEnd_toStartOf="@id/guideline2"-->
+    <!--app:layout_constraintStart_toEndOf="@+id/guideline"-->
+    <!--app:layout_constraintTop_toBottomOf="@+id/lice" />-->
+
+    <!--</android.support.constraint.ConstraintLayout>-->
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="4dp"
+
+        android:background="@drawable/shape"
+
+        android:elevation="2dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/txt_isInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:text="Welcome"
+            android:textSize="20sp"
+            android:fontFamily="@font/rubik_medium"
+            android:textAllCaps="true"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/instImage"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_margin="8dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginTop="8dp"
+
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txt_isInfo" />
+
+        <TextView
+            android:id="@+id/iName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toEndOf="@+id/instImage"
+            app:layout_constraintTop_toTopOf="@+id/instImage" />
+
+        <TextView
+            android:id="@+id/iAddress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="@+id/iName"
+            app:layout_constraintTop_toBottomOf="@+id/iName"/>
+
+        <TextView
+            android:id="@+id/iCar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="@+id/iAddress"
+            app:layout_constraintTop_toBottomOf="@+id/iAddress" />
+
+        <TextView
+            android:id="@+id/iNum"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="@+id/iCar"
+            app:layout_constraintTop_toBottomOf="@+id/iCar" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/instructorcardgradient"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/txtvehiicle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Vehicle:"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:textColor="#000"
+            android:layout_alignBaseline="@+id/spinvehicle"/>
+
+        <Spinner
+            android:id="@+id/spinvehicle"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="16dp"
+
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/spinner_bg"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/txtpurpose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Purpose:"
+            android:textStyle="bold"
+            android:textColor="#000"
+            android:layout_marginTop="16dp" />
+
+        <Spinner
+            android:id="@+id/spinpurpose"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/spinner_bg"
+            android:padding="8dp"/>
+
+        <EditText
+            android:id="@+id/reason"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:layout_below="@+id/spinpurpose"
+            android:layout_marginTop="12dp"
+            android:gravity="top"
+            android:padding="8dp"
+            android:hint="Reason"
+            android:inputType="textMultiLine"
+            android:background="@drawable/spinner_bg"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/btnstarttrip"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_below="@+id/spinpurpose"
+            android:layout_marginTop="10dp"
+            android:layout_marginLeft="0dp"
+            android:layout_marginRight="0dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/colorPrimary"
+            android:text="START TRIP"
+            android:textColor="@android:color/white"
+            android:textAllCaps="true"
+            android:textStyle="bold"/>
+
+        <Button
+            android:id="@+id/btnendtrip"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_below="@+id/spinpurpose"
+            android:layout_marginTop="40dp"
+            android:layout_marginLeft="0dp"
+            android:layout_marginRight="0dp"
+            android:layout_marginBottom="10dp"
+            android:visibility="gone"
+            android:background="#F5280C"
+            android:text="END TRIP"
+            android:textColor="@android:color/white"
+            android:textAllCaps="true"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/txtheading1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/btnstarttrip"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="10dp"
+            android:text="BATCHES"
+            android:textColor="#000"
+            android:textSize="22dp"
+            android:textStyle="bold"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler4"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="15dp"
+        android:visibility="gone"/>
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <fragment
+            android:id="@+id/map"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"/>
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+</LinearLayout>

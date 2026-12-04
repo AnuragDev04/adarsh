@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp"
+    tools:context=".activity.student.MyDocumentActivity">
+
+    <TextView
+        android:id="@+id/text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="8dp"
+        android:text="@string/my_document"
+        android:textColor="@color/colorPrimary"
+        android:textSize="16sp" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/img_aadhar"
+            android:layout_width="0dp"
+            android:layout_height="160dp"
+            android:layout_margin="8dp"
+            android:gravity="center"
+            android:src="@drawable/no_image"
+            app:layout_constraintBottom_toTopOf="@id/txt_aadhar"
+            app:layout_constraintEnd_toStartOf="@id/img_Residential_proof"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/txt_aadhar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Age Proof"
+            android:textColor="@android:color/black"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/txt_aadhar"
+            app:layout_constraintEnd_toEndOf="@id/img_aadhar"
+            app:layout_constraintStart_toStartOf="@id/img_aadhar"
+            app:layout_constraintTop_toBottomOf="@id/img_aadhar" />
+
+
+        <ImageView
+            android:id="@+id/img_Residential_proof"
+            android:layout_width="0dp"
+            android:layout_height="160dp"
+            android:layout_margin="8dp"
+            android:gravity="center"
+            android:src="@drawable/no_image"
+            app:layout_constraintBottom_toTopOf="@id/doc_3_text"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/img_aadhar"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <TextView
+            android:id="@+id/doc_3_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Address Proof"
+            android:textColor="@android:color/black"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/img_Residential_proof"
+            app:layout_constraintStart_toStartOf="@id/img_Residential_proof"
+            app:layout_constraintTop_toBottomOf="@id/img_Residential_proof" />
+
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/img_drivinglic"
+            android:layout_width="0dp"
+            android:layout_height="160dp"
+            android:layout_margin="8dp"
+            android:gravity="center"
+            android:src="@drawable/no_image"
+            app:layout_constraintBottom_toTopOf="@id/txt_drivinglic"
+            app:layout_constraintEnd_toStartOf="@id/img_signature"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/txt_drivinglic"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Driving Licences"
+            android:textColor="@android:color/black"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/txt_drivinglic"
+            app:layout_constraintEnd_toEndOf="@id/img_drivinglic"
+            app:layout_constraintStart_toStartOf="@id/img_drivinglic"
+            app:layout_constraintTop_toBottomOf="@id/img_drivinglic" />
+
+        <ImageView
+            android:id="@+id/img_signature"
+            android:layout_width="0dp"
+            android:layout_height="160dp"
+            android:layout_margin="8dp"
+            android:gravity="center"
+            android:src="@drawable/no_image"
+            app:layout_constraintBottom_toTopOf="@id/txt_signature"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/img_drivinglic"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <TextView
+            android:id="@+id/txt_signature"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Signature"
+            android:textColor="@android:color/black"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/img_signature"
+            app:layout_constraintStart_toStartOf="@id/img_signature"
+            app:layout_constraintTop_toBottomOf="@id/img_signature" />
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/img_profile"
+            android:layout_width="0dp"
+            android:layout_height="160dp"
+            android:layout_margin="8dp"
+            android:gravity="center"
+            android:src="@drawable/no_image"
+            app:layout_constraintBottom_toTopOf="@id/doc_1_text"
+            app:layout_constraintEnd_toStartOf="@id/img_Pan"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/doc_1_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Profile Pic"
+            android:textColor="@android:color/black"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/img_profile"
+            app:layout_constraintStart_toStartOf="@id/img_profile"
+            app:layout_constraintTop_toBottomOf="@id/img_profile" />
+
+        <ImageView
+            android:id="@+id/img_Pan"
+            android:layout_width="0dp"
+            android:layout_height="160dp"
+            android:layout_margin="8dp"
+            android:gravity="center"
+            android:visibility="gone"
+            android:src="@drawable/no_image"
+            app:layout_constraintBottom_toTopOf="@id/doc_2_text"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/img_profile"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/doc_2_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pan Card"
+            android:visibility="gone"
+            android:textColor="@android:color/black"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/img_Pan"
+            app:layout_constraintStart_toStartOf="@id/img_Pan"
+            app:layout_constraintTop_toBottomOf="@id/img_Pan" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</LinearLayout>

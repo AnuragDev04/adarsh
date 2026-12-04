@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".activity.CommonStudentDashboard">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
+        android:layout_width="match_parent"
+        android:visibility="gone"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Light">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:title=""
+            app:titleTextColor="@android:color/black" />
+            </com.google.android.material.appbar.AppBarLayout>
+
+    <include
+        layout="@layout/custom_toolbar_layout"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/layout"
+        android:layout_marginBottom="50dp">
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/relativelayout"
+        android:layout_width="match_parent"
+        android:layout_height="600dp"
+        android:layout_below="@+id/app_bar"
+        android:background="@drawable/ban">
+
+        <TextView
+            android:id="@+id/welcometxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Hi, WELCOME TO DRIVING SEVA"
+            android:textColor="#F56E05 "
+            android:textSize="20dp"
+            android:textStyle="bold" />
+
+
+        <TextView
+            android:id="@+id/stuName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/welcometxt"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="1dp"
+            android:layout_weight="1"
+            android:text=""
+            android:textColor="#000"
+            android:textSize="20dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/stumob"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stuName"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="1dp"
+            android:layout_weight="1"
+
+            android:text=""
+            android:textColor="#000"
+            android:textSize="20dp"
+            android:visibility="gone" />
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+
+            android:layout_marginBottom="10dp">
+
+
+            <Button
+                android:id="@+id/login"
+                android:layout_width="150dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="20dp"
+                android:background="@color/button_material_dark"
+                android:text="Login here"
+                android:textSize="12sp"></Button>
+
+            <Button
+                android:id="@+id/inquery"
+                android:layout_width="150dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="50dp"
+                android:layout_toRightOf="@+id/login"
+                android:background="@color/button_material_dark"
+                android:text="Enquiry Now"
+                android:textSize="12sp"></Button>
+
+        </RelativeLayout>
+
+<!--        <android.support.v7.widget.CardView-->
+<!--            android:layout_width="500px"-->
+<!--            android:layout_height="300px"-->
+<!--            android:layout_below="@+id/welcometxt"-->
+<!--            android:layout_centerHorizontal="true"-->
+
+<!--            android:layout_marginTop="10dp"-->
+<!--            android:backgroundTint="#F9E9D9"-->
+<!--            app:cardCornerRadius="10px">-->
+
+<!--            <RelativeLayout-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_gravity="center">-->
+
+<!--                <ImageView-->
+<!--                    android:id="@+id/logo"-->
+<!--                    android:layout_width="50dp"-->
+<!--                    android:layout_height="50dp"-->
+
+<!--                    android:layout_centerHorizontal="true"-->
+
+<!--                    android:src="@drawable/logonew"></ImageView>-->
+
+<!--                <TextView-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_below="@+id/logo"-->
+<!--                    android:layout_centerHorizontal="true"-->
+<!--                    android:background="#F9E9D9"-->
+<!--                    android:text="Login here"></TextView>-->
+
+
+<!--            </RelativeLayout>-->
+
+
+<!--        </android.support.v7.widget.CardView>-->
+
+    </RelativeLayout>
+
+
+
+
+    <LinearLayout
+        android:id="@+id/layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:layout_below="@+id/relativelayout"
+        android:orientation="vertical">
+
+        <com.daimajia.slider.library.Indicators.PagerIndicator
+            android:id="@+id/custom_indicator2"
+            style="@style/AndroidImageSlider_Corner_Oval_Orange"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true" />
+
+        <com.daimajia.slider.library.SliderLayout
+            android:id="@+id/fh_slider"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="0dp"
+            app:auto_cycle="true"
+            app:pager_animation="Accordion"
+            app:pager_animation_span="1100"
+
+            />
+    </LinearLayout>
+
+
+
+
+
+    <TextView
+        android:id="@+id/txtservices"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SERVICE WE PROVIDE"
+        android:textStyle="bold"
+        android:layout_marginTop="15dp"
+        android:layout_marginLeft="10dp"
+        android:layout_below="@+id/btnEnquery"
+        android:textColor="#000000">
+
+    </TextView>
+<androidx.cardview.widget.CardView
+    android:id="@+id/card1"
+    android:layout_width="match_parent"
+    android:layout_height="120dp"
+    android:layout_below="@+id/txtservices"
+    android:layout_marginLeft="10dp"
+    android:layout_marginRight="10dp"
+    app:cardCornerRadius="20dp"
+    android:layout_marginTop="5dp">
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <pl.droidsonroids.gif.GifImageView
+            android:id="@+id/gifcar"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:src="@drawable/car">
+        </pl.droidsonroids.gif.GifImageView>
+        <TextView
+            android:id="@+id/txtdrivingservice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Four And Two Wheler Driving Training"
+        android:textColor="@color/colorPrimary"
+            android:layout_toRightOf="@+id/gifcar"
+            android:textStyle="bold"
+        android:layout_marginLeft="5dp"
+        android:layout_marginTop="5dp"
+
+        ></TextView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toRightOf="@+id/gifcar"
+            android:text="Drive Under Competent and Expert Trainers a affordable rates"
+            android:layout_below="@+id/txtdrivingservice"></TextView>
+
+    </RelativeLayout>
+
+</androidx.cardview.widget.CardView>
+
+
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:id="@+id/card2"
+        android:layout_height="120dp"
+        android:layout_below="@+id/card1"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        app:cardCornerRadius="20dp"
+        android:layout_marginTop="10dp">
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <pl.droidsonroids.gif.GifImageView
+                android:id="@+id/giflicenservice"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:src="@drawable/car">
+            </pl.droidsonroids.gif.GifImageView>
+            <TextView
+                android:id="@+id/txtlicenseservice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Licence Service"
+                android:textColor="@color/colorPrimary"
+                android:layout_toRightOf="@+id/giflicenservice"
+
+                android:textStyle="bold"
+                android:layout_marginLeft="5dp"
+                android:layout_marginTop="5dp"
+
+                ></TextView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@+id/giflicenservice"
+                android:text="Drive Under Competent and Expert Trainers at
+            affordable rates"
+                android:layout_below="@+id/txtlicenseservice"></TextView>
+
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+
+            <TextView
+                android:id="@+id/txtpractice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PRACTICE"
+                android:textStyle="bold"
+                android:layout_marginTop="15dp"
+                android:layout_marginLeft="10dp"
+                android:layout_below="@+id/card2"
+                android:textColor="#000000"/>
+
+
+            <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+
+            >
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/common_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="5dp"
+                android:layout_marginBottom="5dp" />
+
+            <Button
+                android:id="@+id/btnEnquery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enquiry Now"
+                android:visibility="gone"
+                android:layout_marginRight="10dp"
+                android:layout_marginLeft="10dp"
+                android:layout_below="@+id/common_recycler"
+                android:background="@color/colorAccent"></Button>
+
+
+
+        </RelativeLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+
+    <pl.droidsonroids.gif.GifImageView
+        android:id="@+id/chat"
+        android:layout_width="200dp"
+        android:layout_height="100dp"
+        android:layout_marginLeft="10dp"
+        android:layout_gravity="end"
+        android:layout_marginTop="0dp"
+        android:src="@drawable/whatsup"
+        android:tooltipText="CHAT"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="30dp"
+        android:layout_alignParentRight="true"
+        android:layout_above="@+id/navigation"
+
+        />
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        android:layout_alignParentBottom="true"
+        android:background="@color/colorPrimary"
+        android:foreground="?attr/selectableItemBackground"
+        app:itemBackground="@color/colorPrimary"
+        app:itemIconTint="@android:color/white"
+        app:itemTextColor="@android:color/white"
+
+        app:menu="@menu/navigation" />
+
+
+</RelativeLayout>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:background="@android:color/white">
+
+
+    <RadioGroup
+
+        android:id="@+id/radio_group"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_margin="8dp"
+        android:checkedButton="@+id/rc_btn"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/rc_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/toggle_widget_background"
+            android:button="@null"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="RC"
+            android:textColor="@android:color/white" />
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/toggle_widget_background"
+            android:button="@null"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="DL"
+            android:textColor="@android:color/white" />
+    </RadioGroup>
+
+
+    <EditText
+
+        android:id="@+id/et_inpute"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_toStartOf="@+id/image"
+        android:layout_toLeftOf="@+id/image"
+        android:layout_toEndOf="@+id/radio_group"
+        android:layout_toRightOf="@+id/radio_group"
+        android:hint="Enter Vehicle number to get details" />
+
+
+    <ImageView
+        android:layout_marginRight="5dp"
+        android:id="@+id/image"
+        android:padding="5dp"
+        android:layout_centerVertical="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:background="@color/colorPrimary"
+        android:scaleType="center"
+        android:src="@drawable/search1"
+        android:tint="@android:color/white" />
+
+
+</RelativeLayout>

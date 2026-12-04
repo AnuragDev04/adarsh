@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+        <FrameLayout
+            android:id="@id/toolbar_container"
+            android:layout_width="match_parent"
+            android:layout_height="?actionBarSize"
+            android:background="@android:color/transparent">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?actionBarSize"
+                android:background="@color/colorPrimary"
+                android:clipToPadding="false"
+                android:padding="4.0dip"
+                app:contentInsetEnd="0.0dip"
+                app:contentInsetLeft="0.0dip"
+                app:contentInsetRight="0.0dip"
+                app:contentInsetStart="0.0dip"
+                app:popupTheme="@style/ThemeOverlay.AppCompat.Dark" />
+
+            <TextView
+                android:id="@id/toolbar_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text="@string/terms_Activity"
+                android:textColor="@color/white"
+                android:textSize="20.0sp"
+                android:textStyle="bold" />
+
+        </FrameLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="?actionBarSize"
+            android:scrollbars="none">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="170.0dip"
+                            android:background="@drawable/register_complete_back"
+                            android:gravity="center" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="100.0dip"
+                            android:layout_marginTop="120.0dip"
+                            android:background="@drawable/circular_design" />
+
+                    </RelativeLayout>
+
+                    <ImageView
+                        android:layout_width="180.0dip"
+                        android:layout_height="180.0dip"
+                        android:layout_gravity="center_horizontal"
+                        android:padding="20.0dip"
+                        android:src="@drawable/term_icon" />
+
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="230.0dip"
+                    android:background="@color/bgContent"
+                    android:orientation="vertical"
+                    android:paddingLeft="20.0dip"
+                    android:paddingRight="20.0dip"
+                    android:paddingBottom="20.0dip">
+
+                    <TextView
+                        android:id="@id/about_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-light"
+                        android:text="@string/terms_Activity"
+                        android:textColor="@color/statusbar"
+                        android:textSize="18.0sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="20.0dip"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:fontFamily="sans-serif-thin"
+                            android:text="@string/terms1"
+                            android:textColor="@color/mainTextColor"
+                            android:textSize="15.0sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="10.0dip"
+                            android:fontFamily="sans-serif-light"
+                            android:text="@string/terms2"
+                            android:textColor="@color/mainTextColor"
+                            android:textSize="15.0sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="10.0dip"
+                            android:fontFamily="sans-serif-thin"
+                            android:text="@string/terms3"
+                            android:textColor="@color/mainTextColor"
+                            android:textSize="15.0sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+        </ScrollView>
+
+    </RelativeLayout>
+
+</LinearLayout>

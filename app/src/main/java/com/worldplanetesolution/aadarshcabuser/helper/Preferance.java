@@ -1,0 +1,21 @@
+package com.worldplanetesolution.aadarshcabuser.helper;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.preference.PreferenceManager;
+
+public class Preferance {
+
+    public static void setStringValue(Context context,String key,String value){
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences.Editor editor = preferences.edit();
+        editor.putString(key,value);
+        editor.apply();
+    }
+
+    public static String getStringValue(Context context,String key){
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+
+        return  preferences.getString(key,"");
+    }
+}

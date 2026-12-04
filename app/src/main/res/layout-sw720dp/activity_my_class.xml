@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".activity.student.MyClass">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="?android:attr/actionBarSize"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/tool_bar2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorPrimary"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light"></androidx.appcompat.widget.Toolbar>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="4dp"
+        android:background="@android:color/white"
+        android:elevation="2dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/txt_isInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="15dp"
+            android:layout_margin="8dp"
+            android:fontFamily="@font/rubik_medium"
+            android:text="Instructor Info"
+            android:textAllCaps="true"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/instImage"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:src="@android:color/darker_gray"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txt_isInfo" />
+
+        <TextView
+            android:id="@+id/iName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toEndOf="@+id/instImage"
+            app:layout_constraintTop_toTopOf="@+id/instImage" />
+
+        <TextView
+            android:id="@+id/iCar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="@+id/iName"
+            app:layout_constraintTop_toBottomOf="@+id/iName" />
+
+        <TextView
+            android:id="@+id/iNum"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="@+id/iCar"
+            app:layout_constraintTop_toBottomOf="@+id/iCar" />
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:layout_marginLeft="500dp"
+            android:gravity="center"
+            tools:ignore="MissingConstraints">
+
+            <ImageView
+                android:id="@+id/iv_call"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_gravity="right"
+
+                android:layout_marginLeft="350dp"
+                android:layout_marginTop="50dp"
+                android:src="@drawable/ic_telephone_call" />
+        </RelativeLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="4dp"
+        android:background="@android:color/white"
+        android:elevation="2dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:id="@+id/txt_class_detalis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:fontFamily="@font/rubik_medium"
+            android:text="Class Details"
+            android:textAllCaps="true"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/txt_total_classes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Total Classes : "
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="@+id/txt_class_detalis"
+            app:layout_constraintTop_toBottomOf="@+id/txt_class_detalis" />
+
+
+        <TextView
+            android:id="@+id/total_class"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toEndOf="@id/txt_total_classes"
+            app:layout_constraintTop_toTopOf="@+id/txt_total_classes" />
+
+        <TextView
+            android:id="@+id/class_attend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:textColor="@android:color/black"
+            app:layout_constraintBottom_toBottomOf="@+id/txt_total_classes"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/txt_total_classes" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="8dp"
+            android:text="Class Attend : "
+            android:textColor="@android:color/black"
+            app:layout_constraintEnd_toStartOf="@+id/class_attend"
+            app:layout_constraintTop_toTopOf="@+id/class_attend" />
+
+        <TextView
+            android:id="@+id/txt_timing"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Batch Timing : "
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="@id/txt_total_classes"
+            app:layout_constraintTop_toBottomOf="@+id/txt_total_classes" />
+
+        <TextView
+            android:id="@+id/batchtiming"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toEndOf="@+id/txt_timing"
+            app:layout_constraintTop_toTopOf="@+id/txt_timing" />
+
+        <TextView
+            android:id="@+id/txt_batch_timing"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Pickup Location : "
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toStartOf="@+id/txt_timing"
+            app:layout_constraintTop_toBottomOf="@+id/txt_timing" />
+
+        <TextView
+            android:id="@+id/pickup_locn"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:maxWidth="250dp"
+            android:textColor="@android:color/black"
+            app:layout_constraintStart_toEndOf="@+id/txt_batch_timing"
+            app:layout_constraintTop_toTopOf="@+id/txt_batch_timing" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/gernerate_otp"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="4dp"
+            android:text="generate otp" />
+
+        <Button
+            android:id="@+id/pay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PAY"
+            android:layout_margin="20dp"
+            android:background="@drawable/card_shape"
+            android:layout_gravity="bottom"
+            android:gravity="center"/>
+
+    </LinearLayout>
+
+    <fragment
+        android:id="@+id/map"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
