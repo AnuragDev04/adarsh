@@ -42,7 +42,14 @@ public class BannerAdapter extends RecyclerView.Adapter<BannerAdapter.BannerView
                         ? Glide.with(holder.imageView).load(fallbackImage)
                         : Glide.with(holder.imageView).load(url);
         if (fallbackImage != 0) request.placeholder(fallbackImage).error(fallbackImage);
-        request.centerCrop().into(holder.imageView);
+        if (fallbackImage != 0 && url != null) {
+            // Announcements can include text near the edges.
+            holder.imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            request.fitCenter().into(holder.imageView);
+        } else {
+            holder.imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            request.centerCrop().into(holder.imageView);
+        }
     }
 
     @Override
