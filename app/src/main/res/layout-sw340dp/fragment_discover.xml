@@ -52,82 +52,31 @@
                         </LinearLayout>
                     </LinearLayout>
                 </FrameLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="10dp" android:clipChildren="false" android:clipToPadding="false">
-                    <FrameLayout android:layout_width="0dp" android:layout_height="88dp" android:background="@drawable/discover_red_tile" android:clipToOutline="true" android:elevation="3dp" android:layout_weight="7">
-                        <androidx.viewpager2.widget.ViewPager2 android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/fh_slider" android:contentDescription="@string/discover_fleet"/>
-<!--                        <ImageView android:layout_width="match_parent" android:layout_height="17dp" android:src="@drawable/discover_wave_red" android:importantForAccessibility="no" android:scaleType="fitXY" android:layout_gravity="bottom"/>-->
-                    </FrameLayout>
-                    <Space android:layout_width="6dp" android:layout_height="1dp"/>
-
-                </LinearLayout>
+                <FrameLayout
+                    android:layout_width="match_parent" android:layout_height="124dp"
+                    android:layout_marginTop="10dp" android:background="@drawable/discover_red_tile"
+                    android:clipToOutline="true" android:elevation="3dp">
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/discover_banner_list"
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:nestedScrollingEnabled="false" android:overScrollMode="never"
+                        android:contentDescription="@string/discover_banner_list"/>
+                </FrameLayout>
                 <LinearLayout android:layout_width="wrap_content" android:layout_height="13dp" android:orientation="horizontal" android:id="@+id/discover_dots" android:layout_gravity="center_horizontal" android:gravity="center"/>
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="6dp" android:layout_marginBottom="7dp" android:paddingStart="2dp">
                     <View android:layout_width="4dp" android:layout_height="17dp" android:background="@drawable/discover_indicator" android:layout_marginEnd="7dp"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="#111319" android:textStyle="bold" android:text="@string/discover_services"/>
                 </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginBottom="6dp" android:clipChildren="false" android:clipToPadding="false">
-                    <!-- Left Column: My Classes (Large Red Card) -->
-                    <FrameLayout android:layout_width="0dp" android:layout_height="142dp" android:layout_weight="1" android:id="@+id/discover_class_card" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:importantForAccessibility="yes" android:background="@drawable/discover_red_tile" android:clipToOutline="true" android:elevation="3dp">
-                        <ImageView android:layout_width="match_parent" android:layout_height="19dp" android:src="@drawable/discover_wave_red" android:importantForAccessibility="no" android:layout_gravity="bottom" android:scaleType="fitXY"/>
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="bottom" android:padding="12dp">
-                            <FrameLayout android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/discover_red_chip" android:layout_marginBottom="38dp">
-                                <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/discover_car" android:importantForAccessibility="no" android:tint="#B20014" android:layout_gravity="center"/>
-                            </FrameLayout>
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="#111319" android:textStyle="bold" android:maxLines="2" android:text="@string/discover_class_title" android:layout_marginBottom="2dp"/>
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#606978" android:textStyle="normal" android:maxLines="2" android:text="@string/discover_class_sub"/>
-                        </LinearLayout>
-                    </FrameLayout>
-                    
-                    <Space android:layout_width="6dp" android:layout_height="1dp"/>
-                    
-                    <!-- Right Column: Fees & Pay and Nearest RTO (Small Blue Cards) -->
-                    <LinearLayout android:layout_width="0dp" android:layout_height="142dp" android:layout_weight="1" android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false">
-                        <!-- Fees & Pay Card -->
-                        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:id="@+id/discover_fees_card" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:importantForAccessibility="yes" android:background="@drawable/discover_blue_tile" android:clipToOutline="true" android:elevation="3dp">
-                            <ImageView android:layout_width="match_parent" android:layout_height="15dp" android:src="@drawable/discover_wave_blue" android:importantForAccessibility="no" android:layout_gravity="bottom" android:scaleType="fitXY"/>
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp">
-                                <FrameLayout android:layout_width="33dp" android:layout_height="33dp" android:background="@drawable/discover_blue_chip" android:layout_marginBottom="4dp">
-                                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/discover_wallet" android:importantForAccessibility="no" android:tint="#0644B8" android:layout_gravity="center"/>
-                                </FrameLayout>
-                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#111319" android:textStyle="bold" android:maxLines="1" android:text="@string/discover_fees_title"/>
-                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="10sp" android:textColor="#606978" android:textStyle="normal" android:maxLines="1" android:text="@string/discover_fees_sub"/>
-                            </LinearLayout>
-                        </FrameLayout>
-                        
-                        <Space android:layout_width="1dp" android:layout_height="6dp"/>
-                        
-                        <!-- Nearest RTO Card -->
-                        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:id="@+id/discover_rto_card" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:importantForAccessibility="yes" android:background="@drawable/discover_blue_tile" android:clipToOutline="true" android:elevation="3dp">
-                            <ImageView android:layout_width="match_parent" android:layout_height="15dp" android:src="@drawable/discover_wave_blue" android:importantForAccessibility="no" android:layout_gravity="bottom" android:scaleType="fitXY"/>
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp">
-                                <FrameLayout android:layout_width="33dp" android:layout_height="33dp" android:background="@drawable/discover_blue_chip" android:layout_marginBottom="4dp">
-                                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/discover_pin" android:importantForAccessibility="no" android:tint="#0644B8" android:layout_gravity="center"/>
-                                </FrameLayout>
-                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#111319" android:textStyle="bold" android:maxLines="1" android:text="@string/discover_rto_title"/>
-                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="10sp" android:textColor="#606978" android:textStyle="normal" android:maxLines="1" android:text="@string/discover_rto_sub"/>
-                            </LinearLayout>
-                        </FrameLayout>
-                    </LinearLayout>
-                </LinearLayout>
-                
-                <!-- Question Bank Card (Full Width Red Card) -->
-                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/discover_bank_card" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:importantForAccessibility="yes" android:background="@drawable/discover_red_tile" android:clipToOutline="true" android:elevation="3dp" android:layout_marginBottom="6dp">
-                    <ImageView android:layout_width="match_parent" android:layout_height="19dp" android:src="@drawable/discover_wave_red" android:importantForAccessibility="no" android:layout_gravity="bottom" android:scaleType="fitXY"/>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="59dp" android:padding="10dp">
-                        <FrameLayout android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/discover_red_chip" android:layout_marginEnd="10dp">
-                            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/discover_graduate" android:importantForAccessibility="no" android:tint="#B20014" android:layout_gravity="center"/>
-                        </FrameLayout>
-                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="#111319" android:textStyle="bold" android:maxLines="2" android:text="@string/discover_bank_title"/>
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#606978" android:textStyle="normal" android:maxLines="2" android:text="@string/discover_bank_sub"/>
-                        </LinearLayout>
-                    </LinearLayout>
-                </FrameLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_service"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" android:overScrollMode="never"
+                    android:clipChildren="false" android:clipToPadding="false"
+                    tools:listitem="@layout/item_discover_service"/>
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginEnd="58dp">
                     <TextView android:layout_width="0dp" android:layout_height="48dp" android:textSize="11sp" android:textColor="#0644B8" android:textStyle="bold" android:layout_weight="1" android:gravity="center" android:id="@+id/discover_practice" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:importantForAccessibility="yes" android:text="@string/discover_practice"/>
                     <TextView android:layout_width="0dp" android:layout_height="48dp" android:textSize="11sp" android:textColor="#0644B8" android:textStyle="bold" android:layout_weight="1" android:gravity="center" android:id="@+id/discover_exam" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:importantForAccessibility="yes" android:text="@string/discover_exam"/>
                 </LinearLayout>
-                <androidx.recyclerview.widget.RecyclerView android:layout_width="0dp" android:layout_height="0dp" android:id="@+id/rv_service" android:visibility="gone"/>
                 <androidx.recyclerview.widget.RecyclerView android:layout_width="0dp" android:layout_height="0dp" android:id="@+id/rc_recyclerView" android:visibility="gone"/>
                 <androidx.recyclerview.widget.RecyclerView android:layout_width="0dp" android:layout_height="0dp" android:id="@+id/dl_recyclerView" android:visibility="gone"/>
             </LinearLayout>
