@@ -257,18 +257,20 @@ public class DiscoverFragment extends Fragment {
         setDashboardBanners(Collections.emptyList());
 
         rv_service = view.findViewById(R.id.rv_service);
-        rv_service.setLayoutManager(new GridLayoutManager(requireContext(), 2));
+        rv_service.setLayoutManager(new LinearLayoutManager(requireContext()));
+        DiscoverServiceAdapter serviceAdapter = new DiscoverServiceAdapter();
+        rv_service.setAdapter(serviceAdapter);
         // This revision of the old app supplies local routes only, not a services API.
-        rv_service.setAdapter(new DiscoverServiceAdapter(Arrays.asList(
-                new DiscoverServiceAdapter.Item(R.string.discover_class_title, R.string.discover_class_sub,
-                        R.drawable.discover_car, false, () -> openStudentFragment(new FullCourseFragment())),
-                new DiscoverServiceAdapter.Item(R.string.discover_fees_title, R.string.discover_fees_sub,
-                        R.drawable.discover_wallet, true, () -> openStudentScreen(PaymentMiliActivity.class)),
-                new DiscoverServiceAdapter.Item(R.string.discover_rto_title, R.string.discover_rto_sub,
-                        R.drawable.discover_pin, true, () -> openStudentFragment(new NearestRTOFragment())),
-                new DiscoverServiceAdapter.Item(R.string.discover_bank_title, R.string.discover_bank_sub,
-                        R.drawable.discover_graduate, false, () -> openStudentFragment(new QuestionBankFragment()))
-        )));
+        serviceAdapter.submitServices(Arrays.asList(
+                new DiscoverServiceAdapter.Item(requireContext(), R.string.discover_class_title, R.string.discover_class_sub,
+                        R.drawable.discover_car, () -> openStudentFragment(new FullCourseFragment())),
+                new DiscoverServiceAdapter.Item(requireContext(), R.string.discover_fees_title, R.string.discover_fees_sub,
+                        R.drawable.discover_wallet, () -> openStudentScreen(PaymentMiliActivity.class)),
+                new DiscoverServiceAdapter.Item(requireContext(), R.string.discover_rto_title, R.string.discover_rto_sub,
+                        R.drawable.discover_pin, () -> openStudentFragment(new NearestRTOFragment())),
+                new DiscoverServiceAdapter.Item(requireContext(), R.string.discover_bank_title, R.string.discover_bank_sub,
+                        R.drawable.discover_graduate, () -> openStudentFragment(new QuestionBankFragment()))
+        ));
     }
 
     private void openStudentScreen(Class<?> destination) {
