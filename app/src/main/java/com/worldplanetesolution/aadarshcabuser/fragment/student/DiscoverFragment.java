@@ -19,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.PagerSnapHelper;
 import androidx.appcompat.widget.Toolbar;
 import android.graphics.Color;
 import android.view.Window;
@@ -48,6 +49,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.bumptech.glide.Glide;
 import com.worldplanetesolution.aadarshcabuser.R;
 import com.worldplanetesolution.aadarshcabuser.adapter.BannerAdapter;
+import com.worldplanetesolution.aadarshcabuser.adapter.DiscoverServiceAdapter;
 import com.worldplanetesolution.aadarshcabuser.activity.student.About;
 import com.worldplanetesolution.aadarshcabuser.activity.student.ExamActivity;
 import com.worldplanetesolution.aadarshcabuser.activity.student.MyClass;
@@ -69,6 +71,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.UnsupportedEncodingException;
+import java.net.URI;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -108,7 +114,8 @@ public class DiscoverFragment extends Fragment {
     private boolean dashboard;
     private TextView dashboardClasses, dashboardBalance;
     private LinearLayout dashboardDots;
-    private ViewPager2.OnPageChangeCallback dashboardPagerCallback;
+    private RecyclerView dashboardBanners;
+    private PagerSnapHelper dashboardBannerSnap;
     private final Object discoverRequests = new Object();
     private int oldStatusBarColor, oldNavigationBarColor, oldSystemUi;
     private boolean appliedDashboardBars;
@@ -224,25 +231,44 @@ public class DiscoverFragment extends Fragment {
         view.findViewById(R.id.discover_profile).setOnClickListener(v -> openStudentScreen(StudentProfileActivity.class));
         view.findViewById(R.id.discover_otp).setOnClickListener(v -> openStudentScreen(MyClass.class));
         view.findViewById(R.id.discover_nav_today).setOnClickListener(v -> openStudentScreen(MyClass.class));
-        view.findViewById(R.id.discover_class_card).setOnClickListener(v -> openStudentFragment(new FullCourseFragment()));
         view.findViewById(R.id.discover_nav_classes).setOnClickListener(v -> openStudentFragment(new FullCourseFragment()));
-        view.findViewById(R.id.discover_fees_card).setOnClickListener(v -> openStudentScreen(PaymentMiliActivity.class));
         view.findViewById(R.id.discover_nav_fees).setOnClickListener(v -> openStudentScreen(PaymentMiliActivity.class));
-        view.findViewById(R.id.discover_rto_card).setOnClickListener(v -> openStudentFragment(new NearestRTOFragment()));
-        view.findViewById(R.id.discover_bank_card).setOnClickListener(v -> openStudentFragment(new QuestionBankFragment()));
         view.findViewById(R.id.discover_practice).setOnClickListener(v -> openStudentScreen(QuizActivity.class));
         view.findViewById(R.id.discover_exam).setOnClickListener(v -> openStudentScreen(ExamActivity.class));
         View discover = view.findViewById(R.id.discover_nav_discover);
         discover.setSelected(true);
         discover.setOnClickListener(v -> ((android.widget.ScrollView) view.findViewById(R.id.scrollView)).smoothScrollTo(0, 0));
 
-        dashboardPagerCallback = new ViewPager2.OnPageChangeCallback() {
-            @Override public void onPageSelected(int position) {
-                renderDashboardDots(position);
+        dashboardBanners = view.findViewById(R.id.discover_banner_list);
+        dashboardBanners.setLayoutManager(new LinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false));
+        dashboardBannerSnap = new PagerSnapHelper();
+        dashboardBannerSnap.attachToRecyclerView(dashboardBanners);
+        dashboardBanners.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override public void onScrollStateChanged(@NonNull RecyclerView list, int newState) {
+                if (newState != RecyclerView.SCROLL_STATE_IDLE) return;
+                RecyclerView.LayoutManager manager = list.getLayoutManager();
+                if (manager == null || dashboardBannerSnap == null) return;
+                View item = dashboardBannerSnap.findSnapView(manager);
+                if (item == null) return;
+                int position = list.getChildAdapterPosition(item);
+                if (position != RecyclerView.NO_POSITION) renderDashboardDots(position);
             }
-        };
-        imageSlider.registerOnPageChangeCallback(dashboardPagerCallback);
-        setDashboardBanners(new ArrayList<>());
+        });
+        setDashboardBanners(Collections.emptyList());
+
+        rv_service = view.findViewById(R.id.rv_service);
+        rv_service.setLayoutManager(new GridLayoutManager(requireContext(), 2));
+        // This revision of the old app supplies local routes only, not a services API.
+        rv_service.setAdapter(new DiscoverServiceAdapter(Arrays.asList(
+                new DiscoverServiceAdapter.Item(R.string.discover_class_title, R.string.discover_class_sub,
+                        R.drawable.discover_car, false, () -> openStudentFragment(new FullCourseFragment())),
+                new DiscoverServiceAdapter.Item(R.string.discover_fees_title, R.string.discover_fees_sub,
+                        R.drawable.discover_wallet, true, () -> openStudentScreen(PaymentMiliActivity.class)),
+                new DiscoverServiceAdapter.Item(R.string.discover_rto_title, R.string.discover_rto_sub,
+                        R.drawable.discover_pin, true, () -> openStudentFragment(new NearestRTOFragment())),
+                new DiscoverServiceAdapter.Item(R.string.discover_bank_title, R.string.discover_bank_sub,
+                        R.drawable.discover_graduate, false, () -> openStudentFragment(new QuestionBankFragment()))
+        )));
     }
 
     private void openStudentScreen(Class<?> destination) {
@@ -258,20 +284,20 @@ public class DiscoverFragment extends Fragment {
         }
     }
 
-    private void setDashboardBanners(ArrayList<String> remoteImages) {
-        ArrayList<String> images = new ArrayList<>();
-        images.add(null); // Bundled fleet art stays on the first page, including offline.
-        images.addAll(remoteImages);
-        int previous = imageSlider.getCurrentItem();
-        imageSlider.setAdapter(new BannerAdapter(requireContext(), images, R.drawable.discover_fleet_photo));
-        imageSlider.setCurrentItem(Math.min(previous, images.size() - 1), false);
-        renderDashboardDots(imageSlider.getCurrentItem());
+    private void setDashboardBanners(List<String> remoteImages) {
+        if (dashboardBanners == null) return;
+        List<String> images = remoteImages.isEmpty()
+                ? Collections.singletonList(null) : new ArrayList<>(remoteImages);
+        dashboardBanners.setAdapter(new BannerAdapter(requireContext(), images, R.drawable.discover_fleet_photo));
+        renderDashboardDots(0);
     }
 
     private void renderDashboardDots(int selected) {
-        if (dashboardDots == null || imageSlider == null || imageSlider.getAdapter() == null) return;
+        if (dashboardDots == null || dashboardBanners == null || dashboardBanners.getAdapter() == null) return;
         dashboardDots.removeAllViews();
-        int count = imageSlider.getAdapter().getItemCount();
+        int count = dashboardBanners.getAdapter().getItemCount();
+        dashboardDots.setVisibility(count > 1 ? View.VISIBLE : View.GONE);
+        if (count < 2) return;
         int visible = Math.min(count, 5);
         int first = Math.max(0, Math.min(selected - 2, count - visible));
         for (int i = first; i < first + visible; i++) {
@@ -649,12 +675,17 @@ public class DiscoverFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
-        if (dashboardPagerCallback != null && imageSlider != null) {
-            imageSlider.unregisterOnPageChangeCallback(dashboardPagerCallback);
+        if (dashboardBanners != null) {
+            dashboardBanners.clearOnScrollListeners();
+            dashboardBannerSnap.attachToRecyclerView(null);
+            dashboardBanners.setAdapter(null);
         }
+        if (rv_service != null) rv_service.setAdapter(null);
         if (sliderRunnable != null) sliderHandler.removeCallbacks(sliderRunnable);
         AppController.getInstance(requireContext()).getRequestQueue().cancelAll(discoverRequests);
-        dashboardPagerCallback = null;
+        dashboardBannerSnap = null;
+        dashboardBanners = null;
+        rv_service = null;
         dashboardDots = null;
         dashboardClasses = null;
         dashboardBalance = null;
@@ -751,23 +782,41 @@ public class DiscoverFragment extends Fragment {
     }
 
     private void ManageData(JSONObject response) {
-        if (getView() == null || imageSlider == null) return;
+        if (getView() == null || (imageSlider == null && dashboardBanners == null)) return;
+        JSONArray rows = response.optJSONArray("Data");
+        if (rows == null) return;
+        String base = response.optString("image_path").trim();
+        if (base.isEmpty()) base = Contract.BASE_URL + "admin/uploads/banner_image/";
+        if (!base.endsWith("/")) base += "/";
+        bannerArrayList.clear();
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject row = rows.optJSONObject(i);
+            if (row == null || row.isNull("image")) continue;
+            String image = row.optString("image").trim();
+            if (image.isEmpty()) continue;
+            String url = bannerUrl(base, image);
+            if (url != null && !bannerArrayList.contains(url)) bannerArrayList.add(url);
+        }
+        if (dashboard) {
+            setDashboardBanners(bannerArrayList);
+            return;
+        }
+        imageSlider.setAdapter(new BannerAdapter(requireContext(), new ArrayList<>(bannerArrayList)));
+        startAutoSlide();
+    }
+
+    private static String bannerUrl(String base, String image) {
         try {
-            JSONArray jsonArray = response.getJSONArray("Data");
-            bannerArrayList.clear();
-            for (int i = 0; i < jsonArray.length(); i++) {
-                JSONObject object = jsonArray.getJSONObject(i);
-                bannerArrayList.add("https://drivingseva.com/AndroidApis/../admin/uploads/banner_image/" + object.getString("image"));
-            }
-            if (dashboard) {
-                setDashboardBanners(bannerArrayList);
-                return;
-            }
-            BannerAdapter bannerAdapter = new BannerAdapter(getContext(), bannerArrayList);
-            imageSlider.setAdapter(bannerAdapter);
-            startAutoSlide();
-        } catch (JSONException e) {
-            e.printStackTrace();
+            // The API currently returns an HTTP base with a parent segment. Use HTTPS
+            // and normalize the directory before appending the encoded filename.
+            String value = image.startsWith("https://") || image.startsWith("http://")
+                    ? image : base + Uri.encode(image);
+            value = value.replaceFirst("(?i)^http://", "https://").replace(" ", "%20");
+            URI result = URI.create(value).normalize();
+            return "https".equalsIgnoreCase(result.getScheme()) && result.getHost() != null
+                    ? result.toASCIIString() : null;
+        } catch (IllegalArgumentException invalidUrl) {
+            return null;
         }
     }
 

@@ -30,4 +30,5 @@
     <string name="discover_progress_format">%1$s/%2$s</string>
     <string name="discover_balance_format">₹%1$s</string>
     <string name="discover_whatsapp_unavailable">No app can open WhatsApp chat.</string>
+    <string name="discover_banner_list">Driving school announcements</string>
 </resources>
