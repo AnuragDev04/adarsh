@@ -15,9 +15,15 @@ public class BannerAdapter extends RecyclerView.Adapter<BannerAdapter.BannerView
 
     private final Context context;
     private final List<String> imageUrls;
+    private final int fallbackImage;
 
     public BannerAdapter(Context context, List<String> imageUrls) {
+        this(context, imageUrls, 0);
+    }
+
+    public BannerAdapter(Context context, List<String> imageUrls, int fallbackImage) {
         this.context = context;
+        this.fallbackImage = fallbackImage;
         this.imageUrls = imageUrls;
     }
 
@@ -30,7 +36,13 @@ public class BannerAdapter extends RecyclerView.Adapter<BannerAdapter.BannerView
 
     @Override
     public void onBindViewHolder(@NonNull BannerViewHolder holder, int position) {
-        Glide.with(context).load(imageUrls.get(position)).centerCrop().into(holder.imageView);
+        String url = imageUrls.get(position);
+        com.bumptech.glide.RequestBuilder<android.graphics.drawable.Drawable> request =
+                url == null && fallbackImage != 0
+                        ? Glide.with(holder.imageView).load(fallbackImage)
+                        : Glide.with(holder.imageView).load(url);
+        if (fallbackImage != 0) request.placeholder(fallbackImage).error(fallbackImage);
+        request.centerCrop().into(holder.imageView);
     }
 
     @Override

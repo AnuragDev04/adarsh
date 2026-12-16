@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_title">Adarsh Driving</string>
+    <string name="discover_menu">Open navigation menu</string>
+    <string name="discover_profile">Open student profile</string>
+    <string name="discover_student">Student</string>
+    <string name="discover_branch">adarsh driving school nagpur</string>
+    <string name="discover_classes">Classes</string>
+    <string name="discover_balance">Balance</string>
+    <string name="discover_empty">—</string>
+    <string name="discover_otp">View Today’s Class &amp; Generate OTP</string>
+    <string name="discover_fleet">Driving school fleet</string>
+    <string name="discover_recognised">Government\nRecognised</string>
+    <string name="discover_services">Driving School Services</string>
+    <string name="discover_class_title">My Classes</string>
+    <string name="discover_class_sub">Attendance &amp; route logs</string>
+    <string name="discover_fees_title">Fees &amp; Pay</string>
+    <string name="discover_fees_sub">Balance &amp; receipts</string>
+    <string name="discover_rto_title">Nearest RTO</string>
+    <string name="discover_rto_sub">Branches &amp; RTO map</string>
+    <string name="discover_bank_title">Question Bank</string>
+    <string name="discover_bank_sub">Questions &amp; road signs</string>
+    <string name="discover_discover">Discover</string>
+    <string name="discover_today">Today</string>
+    <string name="discover_fees">Fees</string>
+    <string name="discover_chat">Chat on WhatsApp</string>
+    <string name="discover_practice">Practice</string>
+    <string name="discover_exam">Exam</string>
+    <string name="discover_unknown_course">Course</string>
+    <string name="discover_progress_format">%1$s/%2$s</string>
+    <string name="discover_balance_format">₹%1$s</string>
+    <string name="discover_whatsapp_unavailable">No app can open WhatsApp chat.</string>
+</resources>
