@@ -3,7 +3,7 @@ package com.worldplanetesolution.aadarshcabuser.fragment.student;
 import android.app.ActionBar;
 import android.app.Activity;
 import android.app.ProgressDialog;
-import android.content.ComponentName;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -20,7 +20,11 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.appcompat.widget.Toolbar;
-import android.telephony.PhoneNumberUtils;
+import android.graphics.Color;
+import android.view.Window;
+import android.widget.LinearLayout;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -45,6 +49,11 @@ import com.bumptech.glide.Glide;
 import com.worldplanetesolution.aadarshcabuser.R;
 import com.worldplanetesolution.aadarshcabuser.adapter.BannerAdapter;
 import com.worldplanetesolution.aadarshcabuser.activity.student.About;
+import com.worldplanetesolution.aadarshcabuser.activity.student.ExamActivity;
+import com.worldplanetesolution.aadarshcabuser.activity.student.MyClass;
+import com.worldplanetesolution.aadarshcabuser.activity.student.PaymentMiliActivity;
+import com.worldplanetesolution.aadarshcabuser.activity.student.QuizActivity;
+import com.worldplanetesolution.aadarshcabuser.activity.student.StudentProfileActivity;
 import com.worldplanetesolution.aadarshcabuser.adapter.ServiceAdapter;
 import com.worldplanetesolution.aadarshcabuser.adapter.DlInformationAdapter;
 import com.worldplanetesolution.aadarshcabuser.adapter.RcInfomationAdapter;
@@ -96,6 +105,13 @@ public class DiscoverFragment extends Fragment {
 
 
     private SQLiteDataHelpers db;
+    private boolean dashboard;
+    private TextView dashboardClasses, dashboardBalance;
+    private LinearLayout dashboardDots;
+    private ViewPager2.OnPageChangeCallback dashboardPagerCallback;
+    private final Object discoverRequests = new Object();
+    private int oldStatusBarColor, oldNavigationBarColor, oldSystemUi;
+    private boolean appliedDashboardBars;
 
     public DiscoverFragment() {
     }
@@ -111,26 +127,29 @@ public class DiscoverFragment extends Fragment {
         userId = user.get("uid");
 
         toolbar = (Toolbar) activity.findViewById(R.id.toolbar);
-        toolbar.setVisibility(View.VISIBLE);
+        context = activity;
+        dashboard = view.findViewById(R.id.discover_dashboard_header) != null;
+        if (!dashboard && toolbar != null) toolbar.setVisibility(View.VISIBLE);
 
         //  include_view = view.findViewById(R.id.include_view);
         radio_group = view.findViewById(R.id.radio_group);
         et_inpute = view.findViewById(R.id.et_inpute);
-        et_inpute.setFocusable(false);
+        if (et_inpute != null) et_inpute.setFocusable(false);
 
         getSupportActionBar();
 
         BottomNavigationView navigation = (BottomNavigationView) view.findViewById(R.id.navigation);
-        navigation.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
+        if (navigation != null) navigation.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
 
 
-        radio_group.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+        if (radio_group != null && et_inpute != null) radio_group.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(RadioGroup group, int checkedId) {
 
                 int selectedId = radio_group.getCheckedRadioButtonId();
                 radioButton = (RadioButton) view.findViewById(selectedId);
 
+                if (radioButton == null) return;
                 if (radioButton.getText().toString().contains("DL")) {
                     et_inpute.setHint("Enter DL Number to get details");
                 } else {
@@ -149,28 +168,24 @@ public class DiscoverFragment extends Fragment {
         imageSlider = view.findViewById(R.id.fh_slider);
         Chat=(GifImageView) view.findViewById(R.id.chat);
 
-        Chat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String smsNumber = "918888334786";
-                Intent sendIntent = new Intent("android.intent.action.MAIN");
-                sendIntent.setComponent(new ComponentName("com.whatsapp", "com.whatsapp.Conversation"));
-                sendIntent.putExtra("jid", PhoneNumberUtils.stripSeparators(smsNumber) + "@s.whatsapp.net");//phone number without "+" prefix
-                startActivity(sendIntent);
-                if (sendIntent.resolveActivity(getActivity().getPackageManager()) != null) {
-                    startActivity(sendIntent);
-                } else {
-                    Toast.makeText(getActivity(), "Whatsapp isn't install please install whatsapp", Toast.LENGTH_LONG).show();
+        Chat.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/918888334786"));
+            intent.setPackage("com.whatsapp");
+            try {
+                startActivity(intent);
+            } catch (ActivityNotFoundException unavailable) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, intent.getData()));
+                } catch (ActivityNotFoundException noBrowser) {
+                    Toast.makeText(requireContext(), R.string.discover_whatsapp_unavailable, Toast.LENGTH_SHORT).show();
                 }
             }
         });
 
-//        getStudentDetails(data);
-        studentdetails();
-
-        //slider();
-
-        getBannerlist();
+        if (dashboard) {
+            bindDashboard(view, activity);
+            return view;
+        }
 
         /*  Rc Infomaton Recycler View*/
         rc_recyclerView = view.findViewById(R.id.rc_recyclerView);
@@ -196,6 +211,78 @@ public class DiscoverFragment extends Fragment {
         adapterS = new ServiceAdapter(getContext(), getItemList());
         rv_service.setAdapter(adapterS);
         return view;
+    }
+
+    private void bindDashboard(View view, AppCompatActivity activity) {
+        dashboardClasses = view.findViewById(R.id.discover_classes_value);
+        dashboardBalance = view.findViewById(R.id.discover_balance_value);
+        dashboardDots = view.findViewById(R.id.discover_dots);
+        view.findViewById(R.id.discover_menu).setOnClickListener(v -> {
+            DrawerLayout drawer = activity.findViewById(R.id.adminDrawerlayout);
+            if (drawer != null) drawer.openDrawer(GravityCompat.START);
+        });
+        view.findViewById(R.id.discover_profile).setOnClickListener(v -> openStudentScreen(StudentProfileActivity.class));
+        view.findViewById(R.id.discover_otp).setOnClickListener(v -> openStudentScreen(MyClass.class));
+        view.findViewById(R.id.discover_nav_today).setOnClickListener(v -> openStudentScreen(MyClass.class));
+        view.findViewById(R.id.discover_class_card).setOnClickListener(v -> openStudentFragment(new FullCourseFragment()));
+        view.findViewById(R.id.discover_nav_classes).setOnClickListener(v -> openStudentFragment(new FullCourseFragment()));
+        view.findViewById(R.id.discover_fees_card).setOnClickListener(v -> openStudentScreen(PaymentMiliActivity.class));
+        view.findViewById(R.id.discover_nav_fees).setOnClickListener(v -> openStudentScreen(PaymentMiliActivity.class));
+        view.findViewById(R.id.discover_rto_card).setOnClickListener(v -> openStudentFragment(new NearestRTOFragment()));
+        view.findViewById(R.id.discover_bank_card).setOnClickListener(v -> openStudentFragment(new QuestionBankFragment()));
+        view.findViewById(R.id.discover_practice).setOnClickListener(v -> openStudentScreen(QuizActivity.class));
+        view.findViewById(R.id.discover_exam).setOnClickListener(v -> openStudentScreen(ExamActivity.class));
+        View discover = view.findViewById(R.id.discover_nav_discover);
+        discover.setSelected(true);
+        discover.setOnClickListener(v -> ((android.widget.ScrollView) view.findViewById(R.id.scrollView)).smoothScrollTo(0, 0));
+
+        dashboardPagerCallback = new ViewPager2.OnPageChangeCallback() {
+            @Override public void onPageSelected(int position) {
+                renderDashboardDots(position);
+            }
+        };
+        imageSlider.registerOnPageChangeCallback(dashboardPagerCallback);
+        setDashboardBanners(new ArrayList<>());
+    }
+
+    private void openStudentScreen(Class<?> destination) {
+        startActivity(new Intent(requireContext(), destination));
+    }
+
+    private void openStudentFragment(Fragment destination) {
+        if (getId() != 0 && getId() != View.NO_ID && !getParentFragmentManager().isStateSaved()) {
+            getParentFragmentManager().beginTransaction()
+                    .replace(getId(), destination)
+                    .addToBackStack(null)
+                    .commit();
+        }
+    }
+
+    private void setDashboardBanners(ArrayList<String> remoteImages) {
+        ArrayList<String> images = new ArrayList<>();
+        images.add(null); // Bundled fleet art stays on the first page, including offline.
+        images.addAll(remoteImages);
+        int previous = imageSlider.getCurrentItem();
+        imageSlider.setAdapter(new BannerAdapter(requireContext(), images, R.drawable.discover_fleet_photo));
+        imageSlider.setCurrentItem(Math.min(previous, images.size() - 1), false);
+        renderDashboardDots(imageSlider.getCurrentItem());
+    }
+
+    private void renderDashboardDots(int selected) {
+        if (dashboardDots == null || imageSlider == null || imageSlider.getAdapter() == null) return;
+        dashboardDots.removeAllViews();
+        int count = imageSlider.getAdapter().getItemCount();
+        int visible = Math.min(count, 5);
+        int first = Math.max(0, Math.min(selected - 2, count - visible));
+        for (int i = first; i < first + visible; i++) {
+            View dot = new View(requireContext());
+            int size = Math.round(5 * getResources().getDisplayMetrics().density);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
+            lp.leftMargin = lp.rightMargin = size / 3;
+            dot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            dot.setBackgroundResource(i == selected ? R.drawable.discover_indicator : R.drawable.discover_indicator_idle);
+            dashboardDots.addView(dot, lp);
+        }
     }
 
     private void getSupportActionBar() {
@@ -453,11 +540,7 @@ public class DiscoverFragment extends Fragment {
 
 
     private void studentdetails() {
-        final ProgressDialog progressDialog = new ProgressDialog(getContext());
-        progressDialog.setTitle("Get Your Details");
-        progressDialog.setMessage("Please wait,While we are gettings your information");
-        progressDialog.setCancelable(false);
-        progressDialog.show();
+        if (userId == null || userId.isEmpty()) return;
 
 
         HashMap<String, String> hashMap = new HashMap<>();
@@ -474,35 +557,56 @@ public class DiscoverFragment extends Fragment {
                     @Override
                     public void onResponse(JSONObject response) {
 
-                        Log.d("TAGGGG", "onResponse: " + response);
                         try {
                             if (response.getString("success").contains("1")) {
-                                progressDialog.dismiss();
                                 JSONObject object = response.getJSONObject("Data");
-                                txtName.setText(object.getString("full_name"));
-                                stud_course.setText(object.getString("course_name"));
-                                txtAddress.setText(object.getString("address"));
+                                if (getView() == null) return;
+                                String fullName = object.optString("full_name", "");
+                                String course = object.optString("course_name", "");
+                                if (!fullName.isEmpty()) txtName.setText(fullName);
+                                if (!course.isEmpty()) stud_course.setText(course);
+                                if (dashboard) {
+                                    String attended = object.optString("attended_classes", "").trim();
+                                    String total = object.optString("total_classes", "").trim();
+                                    String balance = object.optString("bal_amt", "").trim();
+                                    if (attended.matches("[0-9]+") && total.matches("[0-9]+")) {
+                                        dashboardClasses.setText(getString(R.string.discover_progress_format, attended, total));
+                                    }
+                                    if (!balance.isEmpty() && !"null".equalsIgnoreCase(balance)) {
+                                        dashboardBalance.setText(getString(R.string.discover_balance_format, balance.replaceFirst("^₹\\s*", "")));
+                                    }
+                                } else {
+                                    txtAddress.setText(object.optString("address", ""));
+                                }
 
-                                Glide.with(getContext()).load(object.getString("profile_image"))
-                                        .thumbnail(0.5f)
-                                        .into(student_icon);
+                                if (dashboard) {
+                                    Glide.with(DiscoverFragment.this)
+                                            .load(object.optString("profile_image", ""))
+                                            .placeholder(R.drawable.discover_profile)
+                                            .error(R.drawable.discover_profile)
+                                            .into(student_icon);
+                                } else {
+                                    Glide.with(DiscoverFragment.this)
+                                            .load(object.optString("profile_image", ""))
+                                            .thumbnail(0.5f)
+                                            .into(student_icon);
+                                }
 
                             }
 
                         } catch (JSONException e) {
 
-                            progressDialog.dismiss();
                             e.printStackTrace();
                         }
                     }
                 }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                progressDialog.dismiss();
                 Log.i("TAG", "onErrorResponse: " + error);
             }
         });
-        AppController.getInstance(getContext()).addToRequest(jsonRequest);
+        jsonRequest.setTag(discoverRequests);
+        AppController.getInstance(requireContext()).addToRequest(jsonRequest);
     }
 
 
@@ -513,6 +617,50 @@ public class DiscoverFragment extends Fragment {
         getBannerlist();
     }
 
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (!dashboard) return;
+        if (toolbar != null) toolbar.setVisibility(View.GONE);
+        Window window = requireActivity().getWindow();
+        oldStatusBarColor = window.getStatusBarColor();
+        oldNavigationBarColor = window.getNavigationBarColor();
+        oldSystemUi = window.getDecorView().getSystemUiVisibility();
+        window.setStatusBarColor(Color.rgb(181, 0, 22));
+        window.setNavigationBarColor(Color.rgb(19, 21, 27));
+        window.getDecorView().setSystemUiVisibility(oldSystemUi
+                & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR & ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        appliedDashboardBars = true;
+    }
+
+    @Override
+    public void onPause() {
+        if (appliedDashboardBars) {
+            Window window = requireActivity().getWindow();
+            window.setStatusBarColor(oldStatusBarColor);
+            window.setNavigationBarColor(oldNavigationBarColor);
+            window.getDecorView().setSystemUiVisibility(oldSystemUi);
+            if (toolbar != null) toolbar.setVisibility(View.VISIBLE);
+            appliedDashboardBars = false;
+        }
+        super.onPause();
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (dashboardPagerCallback != null && imageSlider != null) {
+            imageSlider.unregisterOnPageChangeCallback(dashboardPagerCallback);
+        }
+        if (sliderRunnable != null) sliderHandler.removeCallbacks(sliderRunnable);
+        AppController.getInstance(requireContext()).getRequestQueue().cancelAll(discoverRequests);
+        dashboardPagerCallback = null;
+        dashboardDots = null;
+        dashboardClasses = null;
+        dashboardBalance = null;
+        imageSlider = null;
+        super.onDestroyView();
+    }
 
 //    public void slider() {
 //        ArrayList<String> listUrl = new ArrayList<>();
@@ -597,17 +745,23 @@ public class DiscoverFragment extends Fragment {
                     }
                 }
         );
-        AppController.getInstance(getContext()).addToRequest(jsonRequest);
+        jsonRequest.setTag(discoverRequests);
+        AppController.getInstance(requireContext()).addToRequest(jsonRequest);
 
     }
 
     private void ManageData(JSONObject response) {
+        if (getView() == null || imageSlider == null) return;
         try {
             JSONArray jsonArray = response.getJSONArray("Data");
             bannerArrayList.clear();
             for (int i = 0; i < jsonArray.length(); i++) {
                 JSONObject object = jsonArray.getJSONObject(i);
                 bannerArrayList.add("https://drivingseva.com/AndroidApis/../admin/uploads/banner_image/" + object.getString("image"));
+            }
+            if (dashboard) {
+                setDashboardBanners(bannerArrayList);
+                return;
             }
             BannerAdapter bannerAdapter = new BannerAdapter(getContext(), bannerArrayList);
             imageSlider.setAdapter(bannerAdapter);
@@ -618,9 +772,12 @@ public class DiscoverFragment extends Fragment {
     }
 
     private void startAutoSlide() {
+        if (sliderRunnable != null) sliderHandler.removeCallbacks(sliderRunnable);
+        if (bannerArrayList.size() < 2) return;
         sliderRunnable = new Runnable() {
             @Override
             public void run() {
+                if (imageSlider == null || bannerArrayList.size() < 2) return;
                 int next = (imageSlider.getCurrentItem() + 1) % bannerArrayList.size();
                 imageSlider.setCurrentItem(next);
                 sliderHandler.postDelayed(this, 3000);
